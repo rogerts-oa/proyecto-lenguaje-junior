@@ -1,6 +1,24 @@
 import { describe, expect, it } from "vitest";
 import type { ResultadoEjecucion } from "./api";
-import { crearEjecutor } from "./ejecucion";
+import { controlesDeEjecucion, crearEjecutor } from "./ejecucion";
+
+describe("controlesDeEjecucion", () => {
+  it("mientras corre, Ejecutar queda ocupado y Limpiar consola deshabilitado", () => {
+    expect(controlesDeEjecucion("ejecutando")).toEqual({
+      ejecutarOcupado: true,
+      etiquetaEjecutar: "Ejecutando…",
+      limpiarConsolaDeshabilitado: true,
+    });
+  });
+
+  it.each(["inactiva", "exito", "error"] as const)("en estado %s todo vuelve a estar disponible", (estado) => {
+    expect(controlesDeEjecucion(estado)).toEqual({
+      ejecutarOcupado: false,
+      etiquetaEjecutar: "Ejecutar",
+      limpiarConsolaDeshabilitado: false,
+    });
+  });
+});
 
 const listo: ResultadoEjecucion = { exito: true, salida: [], error: null, salidaTruncada: false, duracionMs: 1 };
 

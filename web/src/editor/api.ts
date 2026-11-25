@@ -63,9 +63,42 @@ export async function ejecutarCodigo(codigo: string, opciones: OpcionesEjecucion
     );
   }
 
+  let cuerpo: unknown;
   try {
-    return (await respuesta.json()) as ResultadoEjecucion;
+    cuerpo = await respuesta.json();
   } catch {
+    cuerpo = undefined;
+  }
+  if (!esResultadoEjecucion(cuerpo)) {
     return fallo("EJECUCION", `La API respondió con un error inesperado (HTTP ${respuesta.status}).`);
   }
+  return cuerpo;
+}
+
+const TIPOS_DE_ERROR: ReadonlySet<string> = new Set<TipoError>([
+  "LEXICO", "SINTACTICO", "SEMANTICO", "EJECUCION", "TIEMPO_AGOTADO", "SOLICITUD_INVALIDA", "SIN_CONEXION",
+]);
+
+const esNumeroONulo = (valor: unknown) => valor === null || typeof valor === "number";
+
+function esErrorJunior(valor: unknown): valor is ErrorJunior {
+  if (typeof valor !== "object" || valor === null) return false;
+  const e = valor as Record<string, unknown>;
+  return (
+    typeof e.tipo === "string" && TIPOS_DE_ERROR.has(e.tipo) &&
+    esNumeroONulo(e.linea) && esNumeroONulo(e.columna) && typeof e.mensaje === "string"
+  );
+}
+
+/** Solo se acepta una respuesta con la forma exacta de la API; cualquier otra se trata como fallo. */
+function esResultadoEjecucion(valor: unknown): valor is ResultadoEjecucion {
+  if (typeof valor !== "object" || valor === null) return false;
+  const r = valor as Record<string, unknown>;
+  return (
+    typeof r.exito === "boolean" &&
+    Array.isArray(r.salida) && r.salida.every((linea) => typeof linea === "string") &&
+    (r.error === null || esErrorJunior(r.error)) &&
+    typeof r.salidaTruncada === "boolean" &&
+    typeof r.duracionMs === "number"
+  );
 }

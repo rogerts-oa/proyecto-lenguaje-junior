@@ -64,6 +64,29 @@ describe("ejecutarCodigo", () => {
     expect(resultado.error?.mensaje).toContain("mvn -f api/pom.xml spring-boot:run");
   });
 
+  it("no acepta un JSON con otra forma, como el error por defecto de Spring", async () => {
+    const errorDeSpring = JSON.stringify({
+      timestamp: "2026-11-25T20:00:00.000+00:00",
+      status: 404,
+      error: "Not Found",
+      path: "/api/api/ejecutar",
+    });
+
+    const resultado = await ejecutarCodigo("haus #P# & &", { fetch: fetchQueResponde(404, errorDeSpring) });
+
+    expect(resultado.exito).toBe(false);
+    expect(resultado.salida).toEqual([]);
+    expect(resultado.error?.tipo).toBe("EJECUCION");
+    expect(resultado.error?.mensaje).toContain("HTTP 404");
+  });
+
+  it("no acepta un cuerpo null", async () => {
+    const resultado = await ejecutarCodigo("haus #P# & &", { fetch: fetchQueResponde(200, "null") });
+
+    expect(resultado.error?.tipo).toBe("EJECUCION");
+    expect(resultado.error?.mensaje).toContain("HTTP 200");
+  });
+
   it("reporta una respuesta que no es JSON como error de ejecución con su código HTTP", async () => {
     const resultado = await ejecutarCodigo("haus #P# & &", {
       fetch: fetchQueResponde(500, "<html>Internal Server Error</html>"),

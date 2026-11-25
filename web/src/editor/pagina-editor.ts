@@ -11,13 +11,11 @@ import {
   lineNumbers,
 } from "@codemirror/view";
 import ejemploFibonacci from "../ejemplos/fibonacci.jr?raw";
-import { ejecutarCodigo, type ErrorJunior } from "./api";
+import { ejecutarCodigo, type ErrorJunior, type ResultadoEjecucion } from "./api";
 import { modeloDeConsola, type ErrorEnConsola, type ModeloDeConsola } from "./consola";
-import { crearEjecutor } from "./ejecucion";
+import { controlesDeEjecucion, crearEjecutor, type EstadoConsola } from "./ejecucion";
 import { rangoDelError } from "./errores";
 import { junior, resaltadoJunior } from "./lenguaje-junior";
-
-type EstadoConsola = "inactiva" | "ejecutando" | "exito" | "error";
 
 const COMANDO_API = "mvn -f api/pom.xml spring-boot:run";
 
@@ -148,9 +146,11 @@ function ponerEstado(estado: EstadoConsola, textoDeError?: string): void {
   panelConsola.dataset.estado = estado;
   panelConsola.setAttribute("aria-busy", String(estado === "ejecutando"));
   estadoConsola.textContent = estado === "error" ? (textoDeError ?? "Con errores") : TEXTOS_DE_ESTADO[estado];
-  const ejecutando = estado === "ejecutando";
-  botonEjecutar.disabled = ejecutando;
-  etiquetaEjecutar.textContent = ejecutando ? "Ejecutando…" : "Ejecutar";
+  const controles = controlesDeEjecucion(estado);
+  // aria-disabled en vez de disabled: el botón conserva el foco de quien lo activó con el teclado.
+  botonEjecutar.setAttribute("aria-disabled", String(controles.ejecutarOcupado));
+  etiquetaEjecutar.textContent = controles.etiquetaEjecutar;
+  botonLimpiarConsola.disabled = controles.limpiarConsolaDeshabilitado;
 }
 
 function mostrarConsolaVacia(): void {
@@ -227,11 +227,7 @@ function dibujarConsola(modelo: ModeloDeConsola, original: ErrorJunior | null): 
 
 /* ---------- Ejecución ---------- */
 
-const correr = crearEjecutor(async (codigo) => {
-  ponerEstado("ejecutando");
-  vista.dispatch(setDiagnostics(vista.state, []));
-
-  const resultado = await ejecutarCodigo(codigo);
+function mostrarResultado(resultado: ResultadoEjecucion, codigo: string): void {
   const modelo = modeloDeConsola(resultado);
   dibujarConsola(modelo, resultado.error);
 
@@ -242,6 +238,32 @@ const correr = crearEjecutor(async (codigo) => {
     if (vista.state.doc.toString() === codigo) marcarError(resultado.error, modelo.error.etiqueta);
   } else {
     ponerEstado("exito");
+  }
+}
+
+const correr = crearEjecutor(async (codigo) => {
+  ponerEstado("ejecutando");
+  vista.dispatch(setDiagnostics(vista.state, []));
+
+  let resultado: ResultadoEjecucion;
+  try {
+    resultado = await ejecutarCodigo(codigo);
+    mostrarResultado(resultado, codigo);
+  } catch (causa) {
+    // Ninguna falla inesperada puede dejar la página en "Ejecutando…".
+    resultado = {
+      exito: false,
+      salida: [],
+      error: {
+        tipo: "EJECUCION",
+        linea: null,
+        columna: null,
+        mensaje: `La página no pudo mostrar el resultado (${String(causa)}). Vuelve a intentar.`,
+      },
+      salidaTruncada: false,
+      duracionMs: 0,
+    };
+    mostrarResultado(resultado, codigo);
   }
   mostrarConsolaSiQuedaFuera();
   return resultado;
