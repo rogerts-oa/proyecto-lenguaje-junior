@@ -23,6 +23,6 @@ STORY: El visitante ve el ejemplo Fibonacci listo, presiona Ejecutar (o Cmd/Ctrl
 
 FIRST VIEWPORT: Encabezado de 64 px con la onda; título "Editor" y barra de acciones en una fila; debajo, rejilla 1.15fr/1fr de paneles a toda la altura restante: Programa (CodeMirror) y Consola (LED, estado, salida, pie con duración). Ejecutar en ciruela arriba a la derecha de la fila del título.
 
-FORM: Herramienta de dos paneles (lista propia, posición 1); movimiento firma "la señal": LED que pulsa mientras corre y se asienta en verde o rojo. seed: none (pinned) "Aquí está el video que hicimos y queremos Astro + Tailwind"
+FORM: Herramienta de dos paneles (lista propia, posición 1); movimiento firma "la señal": LED que pulsa mientras corre y se asienta en verde o rojo. seed: none (pinned) "Aquí está el video que hicimos y queremos Astro + Tailwind" (mundo: el video del equipo) y "Todo está bien, pero es más enfocado a estudiantes que buscan aprender un lenguaje de programación más" (aprobación del diseño del editor en docs/superpowers/specs/2026-11-25-frontend-editor-design.md)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
