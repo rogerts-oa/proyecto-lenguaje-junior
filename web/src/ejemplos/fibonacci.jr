@@ -1,0 +1,19 @@
+haus #Fibonacci# &
+    // Serie de Fibonacci: cada término es la suma de los dos anteriores.
+    // Prueba a cambiar el 10 por otra cantidad y vuelve a ejecutar.
+
+    wert pegel anterior = 0;
+    wert pegel actual = 1;
+    wert pegel siguiente = 0;
+    wert pegel contador = 0;
+
+    melden #Primeros 10 términos de la serie:#;
+
+    regelkreis ~contador < 10~ &
+        melden anterior;
+        setzen siguiente = anterior + actual;
+        setzen anterior = actual;
+        setzen actual = siguiente;
+        setzen contador = contador + 1;
+    &
+&
