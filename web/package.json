@@ -18,6 +18,7 @@
     "@codemirror/view": "6.43.15",
     "@fontsource-variable/noto-sans": "5.3.0",
     "@fontsource-variable/noto-sans-mono": "5.3.0",
+    "@lezer/highlight": "1.2.5",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.11",
     "tailwindcss": "4.3.5"
