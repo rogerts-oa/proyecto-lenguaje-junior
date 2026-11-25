@@ -6,3 +6,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+/** Programas Junior importados como texto (`import codigo from "./x.jr?raw"`). */
+declare module "*.jr?raw" {
+  const contenido: string;
+  export default contenido;
+}

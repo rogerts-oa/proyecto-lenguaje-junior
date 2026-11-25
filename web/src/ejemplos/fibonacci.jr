@@ -1,6 +1,7 @@
 haus #Fibonacci# &
-    // Serie de Fibonacci: cada término es la suma de los dos anteriores.
-    // Prueba a cambiar el 10 por otra cantidad y vuelve a ejecutar.
+    // Serie de Fibonacci: cada término es la suma
+    // de los dos anteriores. Cambia el 10 por otra
+    // cantidad y vuelve a ejecutar.
 
     wert pegel anterior = 0;
     wert pegel actual = 1;

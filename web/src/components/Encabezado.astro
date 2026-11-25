@@ -5,7 +5,9 @@ import { ENLACES, esPaginaActual } from "../lib/navegacion";
 const ruta = Astro.url.pathname;
 ---
 
-<header class="encabezado relative isolate">
+<!-- Sin contexto de apilamiento propio: la onda (-z-10) queda detrás del contenido de la página
+     y el menú móvil (z-20) por encima de él. -->
+<header class="encabezado relative">
   <svg
     class="onda pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+2.5rem)] w-full"
     viewBox="0 0 1440 120"
