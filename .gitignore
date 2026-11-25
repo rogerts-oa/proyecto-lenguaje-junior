@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Java / Maven
+target/
+*.class
+
+# ANTLR (archivos generados por la extensión de VS Code)
+.antlr/
+
+# Node / frontend
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
