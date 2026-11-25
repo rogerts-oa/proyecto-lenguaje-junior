@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const temas = [
+  "Sintaxis básica",
+  "Tipos de datos y variables",
+  "Asignaciones y operadores",
+  "Expresiones aritméticas y lógicas",
+  "Decisiones con lage, zweig y ersatzweg",
+  "Ciclos con regelkreis",
+  "Salida con melden",
+];
+---
+
+<Base
+  titulo="Tutorial"
+  descripcion="Aprende Junior paso a paso: sintaxis, tipos de datos, operadores, decisiones, ciclos y salida."
+>
+  <section class="mx-auto w-full max-w-3xl flex-1 px-4 py-16 sm:px-6">
+    <h1 class="text-4xl leading-tight font-extrabold tracking-[-0.02em] sm:text-5xl">Tutorial de Junior</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-secundario">
+      Las lecciones están en preparación. Cada una tendrá ejemplos que podrás abrir y ejecutar en el editor.
+    </p>
+    <h2 class="mt-10 text-sm font-semibold text-secundario">Temas que vas a encontrar</h2>
+    <ol class="mt-3 divide-y divide-borde rounded-xl border border-borde bg-superficie">
+      {temas.map((tema) => <li class="px-4 py-3 text-[0.9375rem]">{tema}</li>)}
+    </ol>
+    <a href="/editor" class="boton boton-primario mt-8">Mientras tanto, abre el editor</a>
+  </section>
+</Base>
