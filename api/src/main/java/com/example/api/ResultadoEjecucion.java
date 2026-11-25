@@ -13,4 +13,10 @@ import java.util.List;
  */
 public record ResultadoEjecucion(boolean exito, List<String> salida, ErrorJunior error,
                                  boolean salidaTruncada, long duracionMs) {
+
+    /** Respuesta para una petición que no llegó a ejecutarse. */
+    static ResultadoEjecucion solicitudInvalida(String mensaje) {
+        return new ResultadoEjecucion(false, List.of(),
+                new ErrorJunior(TipoError.SOLICITUD_INVALIDA, null, null, mensaje), false, 0);
+    }
 }
