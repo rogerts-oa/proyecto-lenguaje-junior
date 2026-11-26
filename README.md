@@ -43,7 +43,6 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
 | `api/`        | API REST en Spring Boot que ejecuta el intérprete.                         |
 | `web/`        | Sitio en Astro + Tailwind: Inicio, Tutorial y Editor con consola.          |
 | `web/src/ejemplos/` | Programas de ejemplo del sitio; una prueba los ejecuta con el intérprete. |
-| `docs/`       | Diseño y plan de cada funcionalidad.                                       |
 | `pom.xml`     | POM agregador: compila y prueba ambos módulos con un solo comando.         |
 
 ## Requisitos
