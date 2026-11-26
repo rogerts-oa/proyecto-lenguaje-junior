@@ -1,0 +1,80 @@
+---
+/**
+ * Ejemplo editable de una lección: mini editor + consola con la salida real del
+ * intérprete. Se ejecuta solo al cargar la página. Sin JavaScript, muestra el código.
+ */
+interface Props {
+  codigo: string;
+  /** Nombre accesible del editor, p. ej. "Ejemplo de tipos de datos". */
+  etiqueta: string;
+}
+
+const { codigo, etiqueta } = Astro.props;
+---
+
+<section class="panel ejemplo-interactivo overflow-hidden" data-ejemplo-interactivo data-etiqueta={etiqueta}>
+  <header class="panel__cabecera gap-3">
+    <h2 class="text-sm font-semibold">Ejemplo</h2>
+    <div class="flex items-center gap-2">
+      <button type="button" class="boton boton-secundario boton-chico" data-restaurar disabled>
+        Restaurar ejemplo
+      </button>
+      <button type="button" class="boton boton-primario boton-chico" data-ejecutar>
+        <svg viewBox="0 0 16 16" class="h-3 w-3" aria-hidden="true">
+          <path
+            d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z"
+            fill="currentColor"></path>
+        </svg>
+        <span data-etiqueta-ejecutar>Ejecutar</span>
+        <kbd class="atajo hidden sm:inline" data-atajo>Ctrl Enter</kbd>
+      </button>
+    </div>
+  </header>
+
+  <div class="ejemplo-interactivo__editor" data-editor>
+    <pre class="ejemplo-interactivo__sin-js" data-codigo>{codigo}</pre>
+  </div>
+
+  <div class="border-t border-borde" data-panel-consola data-estado="inactiva">
+    <div class="panel__cabecera justify-start gap-2.5">
+      <span class="led" aria-hidden="true"></span>
+      <h3 class="text-sm font-semibold">Consola</h3>
+      <span class="consola-estado ml-auto text-xs font-medium text-secundario" data-consola-estado aria-live="polite"
+        >Lista para ejecutar</span
+      >
+    </div>
+    <div
+      class="consola max-h-80 min-h-24 overflow-auto px-4 py-3"
+      data-consola-salida
+      role="region"
+      aria-label="Salida del ejemplo"
+      tabindex="0"
+    >
+    </div>
+    <p class="min-h-9 border-t border-borde px-4 py-2 text-xs text-secundario" data-consola-pie></p>
+  </div>
+
+  <template data-consola-vacia>
+    <p class="font-sans text-sm text-secundario">
+      Presiona <strong class="font-semibold text-tinta">Ejecutar</strong> para ver la salida del intérprete.
+    </p>
+  </template>
+</section>
+
+<style is:global>
+  .ejemplo-interactivo__editor .cm-editor {
+    max-height: 28rem;
+  }
+  .ejemplo-interactivo__sin-js {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    font: 0.875rem/1.65 var(--font-mono);
+    white-space: pre;
+    overflow-x: auto;
+  }
+</style>
+
+<script>
+  import { iniciarEjemplosInteractivos } from "../editor/ejemplo-interactivo";
+  iniciarEjemplosInteractivos();
+</script>
