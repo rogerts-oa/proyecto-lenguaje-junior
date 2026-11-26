@@ -42,7 +42,8 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
 | `interprete/` | Intérprete Junior original (gramática ANTLR4, Visitor, `Main`). **Sin cambios.** |
 | `api/`        | API REST en Spring Boot que ejecuta el intérprete.                         |
 | `web/`        | Sitio en Astro + Tailwind: Inicio, Tutorial y Editor con consola.          |
-| `web/src/ejemplos/` | Programas de ejemplo del sitio; una prueba los ejecuta con el intérprete. |
+| `web/src/ejemplos/` | Programas de ejemplo del sitio (el del editor y los de cada lección); una prueba los ejecuta con el intérprete. |
+| `web/src/content/lecciones/` | Teoría de cada lección del tutorial, en Markdown.                    |
 | `pom.xml`     | POM agregador: compila y prueba ambos módulos con un solo comando.         |
 
 ## Requisitos
@@ -78,6 +79,8 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
    ```
 
    El editor abre con el ejemplo Fibonacci; presiona **Ejecutar** o Cmd/Ctrl+Enter.
+   El tutorial está en `http://localhost:4321/tutorial`: cada lección ejecuta su ejemplo al
+   abrirse y lo puedes editar y volver a ejecutar.
    Si la API está en otra dirección, copia `web/.env.example` a `web/.env` y ajusta
    `PUBLIC_API_URL`.
 
@@ -205,7 +208,7 @@ se copiaron; Maven los vuelve a generar a partir de `Junior.g4`.
 
 ## Pruebas
 
-`mvn install` (o `mvn test`) ejecuta 27 pruebas de Java; las de ejecución lanzan el
+`mvn install` (o `mvn test`) ejecuta 36 pruebas de Java; las de ejecución lanzan el
 intérprete real, sin simulaciones:
 
 - `EjecutorInterpreteTest`: programa válido, el `test.jr` original completo, error semántico
@@ -213,9 +216,10 @@ intérprete real, sin simulaciones:
 - `EjecucionControllerTest`: contrato HTTP/JSON, errores 400/413 y CORS.
 - `AnalizadorSalidaTest`: clasificación de errores léxicos, sintácticos, semánticos y de ejecución.
 - `LectorAcotadoTest`: lectura de la salida con límites y en UTF-8.
-- `EjemplosDelSitioTest`: cada programa de `web/src/ejemplos/` corre sin errores en el intérprete.
+- `EjemplosDelSitioTest`: cada programa de `web/src/ejemplos/` (incluidos los de las lecciones)
+  corre sin errores en el intérprete.
 
-`npm --prefix web test` ejecuta 56 pruebas del sitio (Vitest):
+`npm --prefix web test` ejecuta 67 pruebas del sitio (Vitest):
 
 - `lenguaje-junior.test.ts`: resaltado de sintaxis (palabras reservadas y sus alias en
   mayúsculas, `&` frente a `&&`, textos `#...#` con escapes, horas, comentarios).
@@ -223,6 +227,30 @@ intérprete real, sin simulaciones:
 - `errores.test.ts`: etiquetas de error y ubicación de línea/columna en el editor.
 - `consola.test.ts` y `ejecucion.test.ts`: lo que muestra la consola y una sola ejecución a la vez.
 - `navegacion.test.ts`: página actual marcada en la navegación.
+- `lecciones.test.ts`: orden de las lecciones y enlaces a la anterior y la siguiente.
+
+## Tutorial: cómo agregar una lección
+
+1. Escribe el ejemplo en `web/src/ejemplos/lecciones/<tema>.jr` y comprueba que corre:
+
+   ```bash
+   mvn -f api/pom.xml test -Dtest=EjemplosDelSitioTest
+   ```
+
+2. Crea `web/src/content/lecciones/<tema>.md` con este encabezado y la teoría debajo:
+
+   ```markdown
+   ---
+   titulo: "Nombre del tema"
+   orden: 9
+   resumen: "Una línea que diga qué aprende el estudiante."
+   ejemplo: "<tema>"
+   pruebalo: "un cambio concreto que el estudiante puede hacer al ejemplo."
+   ---
+   ```
+
+   La lección aparece sola en el índice y en la navegación, en la posición que indica `orden`.
+   Si `ejemplo` no corresponde a un archivo `.jr`, `npm --prefix web run build` falla y lo indica.
 
 ## Flujo de ramas
 
