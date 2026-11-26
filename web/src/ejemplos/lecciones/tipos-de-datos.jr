@@ -1,0 +1,13 @@
+haus #Tipos de datos# &
+    wert pegel edad = 20;
+    wert pegel estatura = 1.75;
+    wert meldung nombre = #Ana#;
+    wert schaltzustand inscrita = an;
+    wert zeitpunkt entrada = 07:30;
+
+    melden edad;
+    melden estatura;
+    melden nombre;
+    melden inscrita;
+    melden entrada;
+&

@@ -1,0 +1,11 @@
+haus #Salida# &
+    wert meldung nombre = #Ana#;
+    wert pegel puntos = 42;
+
+    melden #Hola, # + nombre;
+    melden puntos;
+    melden #Puntos: # + puntos;
+    melden puntos > 40;
+    melden #Primera línea\nSegunda línea#;
+    melden #Para escribir \# dentro de un texto, escápalo con \\#;
+&

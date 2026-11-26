@@ -1,0 +1,15 @@
+haus #Operadores# &
+    wert pegel base = 8;
+    wert pegel altura = 5;
+    wert pegel area = 0;
+
+    setzen area = base * altura / 2;
+    melden #Área del triángulo: # + area;
+
+    wert pegel celsius = 25;
+    wert pegel fahrenheit = celsius * 9 / 5 + 32;
+    melden #25 °C equivalen a # + fahrenheit + # °F#;
+
+    setzen base = base + 1;
+    melden #La base ahora vale # + base;
+&
