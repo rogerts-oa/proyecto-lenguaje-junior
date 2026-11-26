@@ -3,7 +3,7 @@ titulo: Expresiones aritméticas y lógicas
 orden: 4
 resumen: "En qué orden se calculan las operaciones, cómo agrupar con ~ y cómo comparar y combinar condiciones."
 ejemplo: expresiones
-pruebalo: "cambia la calificación a 95 y observa qué resultados cambian a true."
+pruebalo: "cambia la calificación a 95 y observa qué resultados cambian y por qué."
 ---
 
 ## Orden de las operaciones

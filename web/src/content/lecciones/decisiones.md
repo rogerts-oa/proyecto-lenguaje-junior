@@ -24,7 +24,7 @@ ersatzweg &
 - **`zweig`** (rama): se revisa solo si la primera fue falsa.
 - **`ersatzweg`** (camino de respaldo): se ejecuta si ninguna condición se cumplió.
 
-Solo se ejecuta uno de los tres bloques. La condición debe dar `true` o `false`; si escribes un número, el intérprete marca un error semántico.
+Solo se ejecuta uno de los tres bloques. Cada condición debe dar `true` o `false`: si al revisarla da un número, el intérprete marca un error semántico. La condición de `zweig` solo se revisa cuando la de `lage` fue falsa.
 
 ## Los tres caminos son obligatorios
 

@@ -27,7 +27,7 @@ haus #Nombre del programa# &
 | `# … #` | Encierra un texto | `" … "` |
 | `;` | Termina una instrucción | `;` |
 
-El mismo símbolo abre y cierra: el primer `&` abre el bloque y el siguiente lo cierra.
+El mismo símbolo abre y cierra. Los bloques pueden ir uno dentro de otro y se emparejan como las llaves: cada `&` que cierra corresponde al bloque abierto más reciente. Por eso conviene sangrar el contenido de cada bloque.
 
 ## Comentarios
 
@@ -37,4 +37,4 @@ El mismo símbolo abre y cierra: el primer `&` abre el bloque y el siguiente lo 
 
 La primera línea siempre es el nombre del programa. Después aparece una línea por cada `melden`, con la etiqueta «Notificación».
 
-Junior distingue mayúsculas de minúsculas: escribe las palabras reservadas en minúsculas (`haus`, `melden`). También acepta su versión en MAYÚSCULAS, pero no mezclas como `Haus`.
+Junior distingue mayúsculas de minúsculas: escribe las palabras reservadas tal como aparecen en este tutorial (`haus`, `melden`, `beiEreignis`). También acepta su versión en MAYÚSCULAS (`HAUS`, `BEIEREIGNIS`), pero no otras mezclas como `Haus` o `beiereignis`.

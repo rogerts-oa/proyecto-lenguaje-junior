@@ -24,6 +24,7 @@ function iniciar(raiz: HTMLElement): void {
     parent: contenedorEditor,
     codigo: original,
     etiqueta: raiz.dataset.etiqueta ?? "Código del ejemplo",
+    descritoPor: parte<HTMLElement>(raiz, "[data-ayuda-teclado]").id,
     alEjecutar: () => ejecutar(),
     alCambiar: () => {
       botonRestaurar.disabled = editor.codigo() === original;
@@ -54,6 +55,8 @@ function iniciar(raiz: HTMLElement): void {
   botonRestaurar.addEventListener("click", () => {
     editor.reemplazar(original);
     editor.vista.focus();
+    // La consola no debe seguir mostrando el resultado del código que se descartó.
+    ejecutar();
   });
 
   consola.mostrarVacia();

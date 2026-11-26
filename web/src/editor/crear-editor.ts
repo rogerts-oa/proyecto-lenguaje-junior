@@ -19,6 +19,8 @@ export interface OpcionesEditor {
   codigo: string;
   /** Nombre accesible del área de código. */
   etiqueta: string;
+  /** id del texto visible que explica cómo salir del editor con el teclado. */
+  descritoPor?: string;
   /** Cmd/Ctrl+Enter dentro del editor. */
   alEjecutar: () => void;
   /** Se llama después de cada cambio del texto. */
@@ -85,7 +87,10 @@ export function crearEditorJunior(opciones: OpcionesEditor): EditorJunior {
           ...defaultKeymap,
           ...historyKeymap,
         ]),
-        EditorView.contentAttributes.of({ "aria-label": opciones.etiqueta }),
+        EditorView.contentAttributes.of({
+          "aria-label": opciones.etiqueta,
+          ...(opciones.descritoPor ? { "aria-describedby": opciones.descritoPor } : {}),
+        }),
         tema,
         alActualizar,
       ],

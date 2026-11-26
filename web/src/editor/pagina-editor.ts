@@ -25,6 +25,7 @@ const editor = crearEditorJunior({
   parent: elemento<HTMLDivElement>("editor"),
   codigo: ejemploFibonacci,
   etiqueta: "Código del programa Junior",
+  descritoPor: "ayuda-teclado-editor",
   alEjecutar: () => ejecutarPrograma(),
 });
 

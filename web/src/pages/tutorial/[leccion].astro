@@ -39,9 +39,9 @@ const progreso = `Lección ${posicion + 1} de ${lecciones.length}`;
   <div class="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-14 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
     <aside class="lg:pt-2">
       <details class="indice-lecciones lg:hidden">
-        <summary class="boton boton-secundario w-full justify-between">
-          <span>{progreso} · {titulo}</span>
-          <svg viewBox="0 0 16 16" class="flecha h-4 w-4" aria-hidden="true">
+        <summary class="boton boton-secundario h-auto w-full justify-between py-2.5 text-left whitespace-normal">
+          <span class="min-w-0">{progreso} · {titulo}</span>
+          <svg viewBox="0 0 16 16" class="flecha h-4 w-4 shrink-0" aria-hidden="true">
             <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
           </svg>
         </summary>

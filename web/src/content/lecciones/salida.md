@@ -12,7 +12,7 @@ pruebalo: "agrega una instrucción que muestre «Ana tiene 42.0 puntos» uniendo
 melden expresión;
 ```
 
-Acepta cualquier tipo: textos, números, estados, horas o el resultado de un cálculo. Cada `melden` produce una línea que empieza con «Notificación».
+Acepta cualquier tipo: textos, números, estados, horas o el resultado de un cálculo. Cada `melden` produce una línea que empieza con «Notificación»; si el texto incluye `\n`, lo que sigue aparece en otra línea, sin esa etiqueta.
 
 ## Caracteres especiales en un texto
 

@@ -23,7 +23,7 @@ Cada variable conserva su tipo: si intentas guardar un texto en un `pegel`, el i
 
 ## Lo que verás en la consola
 
-- Un `pegel` siempre se muestra con decimal: `20` aparece como `20.0`.
+- Un `pegel` se muestra con decimal: `20` aparece como `20.0`. Desde 10 000 000 se muestra en notación científica: `39916800` aparece como `3.99168E7`.
 - Un `schaltzustand` se muestra como `true` (si vale `an`) o `false` (si vale `aus`).
 
 ## Reglas de los nombres
