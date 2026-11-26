@@ -31,7 +31,8 @@ class EjemplosDelSitioTest {
         if (!Files.isDirectory(CARPETA_EJEMPLOS)) {
             return List.of();
         }
-        try (Stream<Path> archivos = Files.list(CARPETA_EJEMPLOS)) {
+        // Incluye subcarpetas, como los ejemplos de las lecciones del tutorial (ejemplos/lecciones/).
+        try (Stream<Path> archivos = Files.walk(CARPETA_EJEMPLOS)) {
             return archivos.filter(archivo -> archivo.toString().endsWith(".jr")).sorted().toList();
         }
     }
@@ -39,6 +40,14 @@ class EjemplosDelSitioTest {
     @Test
     void elSitioPublicaAlMenosUnEjemplo() throws IOException {
         assertFalse(ejemplos().isEmpty(), "No hay ejemplos en " + CARPETA_EJEMPLOS.toAbsolutePath());
+    }
+
+    @Test
+    void incluyeLosEjemplosDeLasLecciones() throws IOException {
+        Path ejemploDeLeccion = CARPETA_EJEMPLOS.resolve("lecciones/tipos-de-datos.jr");
+
+        assertTrue(ejemplos().contains(ejemploDeLeccion),
+                "Los ejemplos de las lecciones también deben validarse: falta " + ejemploDeLeccion);
     }
 
     @ParameterizedTest(name = "{0}", allowZeroInvocations = true)

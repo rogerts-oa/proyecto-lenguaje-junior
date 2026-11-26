@@ -1,0 +1,21 @@
+haus #Mi casa# &
+    zimmer sala &
+        geraet lampara : licht;
+        geraet detector : sensor;
+    &
+    zimmer cocina &
+        geraet foco : licht;
+    &
+
+    // Las acciones sobre dispositivos se validan, pero no imprimen nada.
+    einschalten sala.lampara;
+    ausschalten ^sala.lampara, cocina.foco^;
+
+    beiEreignis sala.detector.bewegung &
+        melden #Movimiento en la sala#;
+    &
+
+    beiEreignis uhr.zeit == 22:30 &
+        melden #Hora de dormir#;
+    &
+&

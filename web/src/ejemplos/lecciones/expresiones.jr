@@ -1,0 +1,14 @@
+haus #Expresiones# &
+    wert pegel sinGrupo = 10 + 5 * 2;
+    wert pegel conGrupo = ~10 + 5~ * 2;
+    melden sinGrupo;
+    melden conGrupo;
+
+    wert pegel calificacion = 85;
+    wert schaltzustand aprobado = calificacion >= 70;
+    wert schaltzustand excelente = calificacion >= 90;
+
+    melden aprobado;
+    melden aprobado && !excelente;
+    melden calificacion == 100 || excelente;
+&
