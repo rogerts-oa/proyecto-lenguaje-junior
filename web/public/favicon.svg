@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="9" fill="#f4f3f6"/>
+  <path d="M5.5 18.5 20 6l14.5 12.5" fill="none" stroke="#5b3a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 16v16.5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V16" fill="none" stroke="#5b3a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="31" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="16" fill="#a3346f">&amp;</text>
+</svg>

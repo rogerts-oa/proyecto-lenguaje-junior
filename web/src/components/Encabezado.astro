@@ -1,0 +1,186 @@
+---
+import Logo from "./Logo.astro";
+import { ENLACES, esPaginaActual } from "../lib/navegacion";
+
+const ruta = Astro.url.pathname;
+---
+
+<!-- Sin contexto de apilamiento propio: la onda (-z-10) queda detrás del contenido de la página
+     y el menú móvil (z-20) por encima de él. -->
+<header class="encabezado relative">
+  <svg
+    class="onda pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+2.5rem)] w-full"
+    viewBox="0 0 1440 120"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="onda-fondo" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#a99fac"></stop>
+        <stop offset="1" stop-color="#b9a1b8"></stop>
+      </linearGradient>
+      <linearGradient id="onda-desvanecer" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.5" stop-color="#f4f3f6" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#f4f3f6"></stop>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="120" fill="url(#onda-fondo)"></rect>
+    <path
+      d="M0 34C220 18 430 44 720 38s520-30 720-14v96H0Z"
+      fill="#e6d3dc"
+      fill-opacity="0.55"></path>
+    <path
+      d="M0 58c260-22 520 10 780 4s440-30 660-18v76H0Z"
+      fill="#f1e6ec"
+      fill-opacity="0.75"></path>
+    <rect width="1440" height="120" fill="url(#onda-desvanecer)"></rect>
+  </svg>
+
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <a href="/" class="rounded-lg" aria-label="Junior, ir al inicio">
+      <Logo />
+    </a>
+
+    <nav aria-label="Principal" class="hidden sm:block">
+      <ul class="flex items-center gap-1">
+        {
+          ENLACES.map((enlace) => {
+            const actual = esPaginaActual(ruta, enlace.href);
+            return (
+              <li>
+                <a
+                  href={enlace.href}
+                  aria-current={actual ? "page" : undefined}
+                  class:list={[
+                    "enlace-nav inline-flex h-9 items-center rounded-lg px-3.5 text-[0.9375rem] font-semibold",
+                    actual
+                      ? "border border-white/80 bg-white/85 text-tinta"
+                      : "border border-transparent text-tinta/85 hover:bg-white/50 hover:text-tinta",
+                  ]}
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="relative sm:hidden">
+      <button
+        type="button"
+        class="boton-menu inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/70 bg-white/70 text-tinta"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+          <path
+            class="icono-abrir"
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+          <path
+            class="icono-cerrar hidden"
+            d="M6 6l12 12M18 6 6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <nav
+        id="menu-movil"
+        aria-label="Principal"
+        class="menu-movil absolute top-12 right-0 z-20 w-56 rounded-xl border border-borde bg-superficie p-1.5"
+        hidden
+      >
+        <ul>
+          {
+            ENLACES.map((enlace) => {
+              const actual = esPaginaActual(ruta, enlace.href);
+              return (
+                <li>
+                  <a
+                    href={enlace.href}
+                    aria-current={actual ? "page" : undefined}
+                    class:list={[
+                      "flex h-11 items-center rounded-lg px-3 text-base font-semibold",
+                      actual ? "bg-ciruela-tenue text-ciruela" : "text-tinta hover:bg-fondo",
+                    ]}
+                  >
+                    {enlace.texto}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .menu-movil {
+    box-shadow: 0 12px 32px -12px rgb(31 29 36 / 0.25);
+    transform-origin: top right;
+  }
+  .menu-movil[data-abierto] {
+    animation: menu-entrar 180ms var(--ease-salida);
+  }
+  @keyframes menu-entrar {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-movil[data-abierto] {
+      animation: menu-aparecer 120ms ease-out;
+    }
+    @keyframes menu-aparecer {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>(".boton-menu");
+  const menu = document.getElementById("menu-movil");
+
+  if (boton && menu) {
+    const abrir = () => {
+      menu.hidden = false;
+      menu.setAttribute("data-abierto", "");
+      boton.setAttribute("aria-expanded", "true");
+      boton.setAttribute("aria-label", "Cerrar menú");
+      boton.querySelector(".icono-abrir")?.classList.add("hidden");
+      boton.querySelector(".icono-cerrar")?.classList.remove("hidden");
+      menu.querySelector<HTMLAnchorElement>("a")?.focus();
+    };
+    const cerrar = (devolverFoco: boolean) => {
+      menu.hidden = true;
+      menu.removeAttribute("data-abierto");
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-label", "Abrir menú");
+      boton.querySelector(".icono-abrir")?.classList.remove("hidden");
+      boton.querySelector(".icono-cerrar")?.classList.add("hidden");
+      if (devolverFoco) boton.focus();
+    };
+
+    boton.addEventListener("click", () => (menu.hidden ? abrir() : cerrar(false)));
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && !menu.hidden) cerrar(true);
+    });
+    document.addEventListener("pointerdown", (evento) => {
+      const objetivo = evento.target as Node;
+      if (!menu.hidden && !menu.contains(objetivo) && !boton.contains(objetivo)) cerrar(false);
+    });
+  }
+</script>

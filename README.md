@@ -15,7 +15,8 @@ Proyecto 2 (T4) de la asignatura **Lenguajes y Autómatas II**.
 ## Arquitectura
 
 ```
-Navegador (editor web)
+Sitio web — Astro + Tailwind (web/), en http://localhost:4321
+   │  la página /editor (CodeMirror 6) envía el programa:
    │  POST /api/ejecutar   {"codigo": "haus #...# & ... &"}
    ▼
 API REST — Spring Boot (api/)
@@ -30,7 +31,8 @@ API REST
    │  3. lee stdout/stderr con límites, quita las líneas de control del Main
    │  4. clasifica el error (léxico, sintáctico, semántico, ejecución, tiempo)
    ▼
-Navegador  ←  {"exito": ..., "salida": [...], "error": {...}}
+Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
+              la consola muestra la salida; el error se subraya en el editor
 ```
 
 ## Estructura del repositorio
@@ -39,12 +41,16 @@ Navegador  ←  {"exito": ..., "salida": [...], "error": {...}}
 |---------------|---------------------------------------------------------------------------|
 | `interprete/` | Intérprete Junior original (gramática ANTLR4, Visitor, `Main`). **Sin cambios.** |
 | `api/`        | API REST en Spring Boot que ejecuta el intérprete.                         |
+| `web/`        | Sitio en Astro + Tailwind: Inicio, Tutorial y Editor con consola.          |
+| `web/src/ejemplos/` | Programas de ejemplo del sitio; una prueba los ejecuta con el intérprete. |
+| `docs/`       | Diseño y plan de cada funcionalidad.                                       |
 | `pom.xml`     | POM agregador: compila y prueba ambos módulos con un solo comando.         |
 
 ## Requisitos
 
 - Java 17 o superior (probado con Java 21).
 - Maven 3.9 o superior.
+- Node.js 22 o superior, con npm.
 
 ## Ejecución local
 
@@ -60,11 +66,30 @@ Navegador  ←  {"exito": ..., "salida": [...], "error": {...}}
    mvn -f api/pom.xml spring-boot:run
    ```
 
-3. Probar la ejecución de un programa:
+3. En otra terminal, instalar las dependencias del sitio (solo la primera vez):
 
    ```bash
-   curl -s -X POST http://localhost:8080/api/ejecutar -H 'Content-Type: application/json' -d '{"codigo":"haus #Hola# & melden #Hallo Welt#; &"}'
+   npm --prefix web install
    ```
+
+4. Iniciar el sitio y abrir `http://localhost:4321/editor`:
+
+   ```bash
+   npm --prefix web run dev
+   ```
+
+   El editor abre con el ejemplo Fibonacci; presiona **Ejecutar** o Cmd/Ctrl+Enter.
+   Si la API está en otra dirección, copia `web/.env.example` a `web/.env` y ajusta
+   `PUBLIC_API_URL`.
+
+También puedes probar la API sin el sitio:
+
+```bash
+curl -s -X POST http://localhost:8080/api/ejecutar -H 'Content-Type: application/json' -d '{"codigo":"haus #Hola# & melden #Hallo Welt#; &"}'
+```
+
+> `web/.npmrc` activa `legacy-peer-deps`: npm 10.9 falla al resolver dependencias
+> opcionales de Vitest que este proyecto no usa.
 
 ## API
 
@@ -181,7 +206,7 @@ se copiaron; Maven los vuelve a generar a partir de `Junior.g4`.
 
 ## Pruebas
 
-`mvn install` (o `mvn test`) ejecuta 25 pruebas automáticas; las de ejecución lanzan el
+`mvn install` (o `mvn test`) ejecuta 27 pruebas de Java; las de ejecución lanzan el
 intérprete real, sin simulaciones:
 
 - `EjecutorInterpreteTest`: programa válido, el `test.jr` original completo, error semántico
@@ -189,6 +214,16 @@ intérprete real, sin simulaciones:
 - `EjecucionControllerTest`: contrato HTTP/JSON, errores 400/413 y CORS.
 - `AnalizadorSalidaTest`: clasificación de errores léxicos, sintácticos, semánticos y de ejecución.
 - `LectorAcotadoTest`: lectura de la salida con límites y en UTF-8.
+- `EjemplosDelSitioTest`: cada programa de `web/src/ejemplos/` corre sin errores en el intérprete.
+
+`npm --prefix web test` ejecuta 56 pruebas del sitio (Vitest):
+
+- `lenguaje-junior.test.ts`: resaltado de sintaxis (palabras reservadas y sus alias en
+  mayúsculas, `&` frente a `&&`, textos `#...#` con escapes, horas, comentarios).
+- `api.test.ts`: petición a la API, respuesta 400, API apagada y respuesta inesperada.
+- `errores.test.ts`: etiquetas de error y ubicación de línea/columna en el editor.
+- `consola.test.ts` y `ejecucion.test.ts`: lo que muestra la consola y una sola ejecución a la vez.
+- `navegacion.test.ts`: página actual marcada en la navegación.
 
 ## Flujo de ramas
 

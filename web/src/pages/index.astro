@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  titulo="Junior"
+  descripcion="Junior es un lenguaje de programación con palabras en alemán y delimitadores propios. Escribe tus programas y ejecútalos con su intérprete real."
+>
+  <section class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
+    <h1 class="text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-6xl">
+      Junior: tu hogar en código
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-lg leading-relaxed text-secundario">
+      Un lenguaje de programación con palabras en alemán y delimitadores propios: <code class="pastilla"
+        >&amp;</code
+      > abre y cierra bloques, <code class="pastilla">~</code> agrupa condiciones y <code class="pastilla"
+        >#</code
+      > encierra textos.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/editor" class="boton boton-primario">Abrir el editor</a>
+      <a href="/tutorial" class="boton boton-secundario">Ver el tutorial</a>
+    </div>
+    <p class="mt-10 text-sm text-secundario">
+      La presentación completa de Junior, con su video, está en construcción.
+    </p>
+  </section>
+</Base>
