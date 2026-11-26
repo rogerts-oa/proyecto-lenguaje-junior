@@ -110,7 +110,7 @@ const analizador: StreamParser<EstadoJunior> = {
 
 export const junior = StreamLanguage.define(analizador);
 
-/** Colores verificados con contraste AA sobre blanco (ver docs/superpowers/specs). */
+/** Colores verificados con contraste AA sobre blanco. */
 export const resaltadoJunior: Extension = syntaxHighlighting(
   HighlightStyle.define([
     { tag: t.keyword, color: "#6b3f8a", fontWeight: "600" },
