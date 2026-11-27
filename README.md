@@ -48,6 +48,7 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
 | `web/src/ejemplos/` | Programas de ejemplo del sitio (el del editor y los de cada lección); una prueba los ejecuta con el intérprete. |
 | `web/src/content/lecciones/` | Teoría de cada lección del tutorial, en Markdown.                    |
 | `pom.xml`     | POM agregador: compila y prueba ambos módulos con un solo comando.         |
+| `Dockerfile`, `render.yaml` | Imagen y servicio de la API para el despliegue en línea (Render). |
 
 ## Requisitos
 
@@ -98,6 +99,10 @@ curl -s -X POST http://localhost:8080/api/ejecutar -H 'Content-Type: application
 > opcionales de Vitest que este proyecto no usa.
 
 ## API
+
+### `GET /api/salud`
+
+Responde `{"estado":"activa"}`. Lo usa el servicio de hospedaje para saber que la API está viva.
 
 ### `POST /api/ejecutar`
 
@@ -255,6 +260,55 @@ intérprete real, sin simulaciones:
 
    La lección aparece sola en el índice y en la navegación, en la posición que indica `orden`.
    Si `ejemplo` no corresponde a un archivo `.jr`, `npm --prefix web run build` falla y lo indica.
+
+## Despliegue en línea (opcional)
+
+La rúbrica solo pide que la plataforma funcione en una computadora; este despliegue la publica además
+en internet. Vercel no puede ejecutar Java, así que se separa en dos servicios:
+
+| Parte | Dónde | Cómo |
+|---|---|---|
+| Sitio (`web/`) | Vercel | Astro estático, construido desde la rama `main`. |
+| API + intérprete | Render | Imagen Docker del `Dockerfile` de la raíz, definida en `render.yaml`. |
+
+### 1. API en Render
+
+1. En Render: **New → Blueprint**, conecta este repositorio y aplica `render.yaml`. Crea el servicio
+   gratuito `junior-api` que se vuelve a desplegar con cada cambio en `main`.
+2. Al terminar, copia su URL (por ejemplo, `https://junior-api.onrender.com`) y comprueba que
+   `<URL>/api/salud` responde `{"estado":"activa"}`.
+
+El plan gratuito se duerme tras unos minutos sin uso: la primera ejecución puede tardar hasta un
+minuto (la consola lo avisa). Variables de entorno de la API:
+
+| Variable | Valor en `render.yaml` | Para qué |
+|---|---|---|
+| `JUNIOR_CORS_ORIGENES` | `https://proyecto-lenguaje-junior*.vercel.app` | Dominios del sitio que pueden llamar a la API (separados por comas). |
+| `JUNIOR_TIEMPO_LIMITE` | `15s` | Tiempo máximo por ejecución (la CPU del plan gratuito es lenta). |
+| `JUNIOR_MEMORIA_INTERPRETE` | `96m` | Memoria de la JVM de cada ejecución. |
+| `PORT` | la asigna Render | Puerto HTTP. |
+
+### 2. Sitio en Vercel
+
+1. En Vercel: **Add New → Project** e importa este repositorio.
+2. **Root Directory**: `web`. Vercel detecta Astro; no hay que cambiar los comandos.
+3. **Environment Variables**: `PUBLIC_API_URL` = la URL de Render (sin `/` al final).
+4. **Deploy**. La rama de producción es `main`: cada push a `main` publica el sitio.
+
+Si el proyecto de Vercel no se llama `proyecto-lenguaje-junior`, actualiza `JUNIOR_CORS_ORIGENES` en
+Render con el dominio que te asigne Vercel.
+
+### Probar la imagen en local
+
+```bash
+docker build -t junior-api .
+```
+
+```bash
+docker run --rm -p 8090:8080 --memory=512m junior-api
+```
+
+La API queda en `http://localhost:8090` (por ejemplo, `http://localhost:8090/api/salud`).
 
 ## Flujo de ramas
 

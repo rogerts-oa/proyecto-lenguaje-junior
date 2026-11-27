@@ -87,6 +87,21 @@ describe("ejecutarCodigo", () => {
     expect(resultado.error?.mensaje).toContain("HTTP 200");
   });
 
+  it("con la API en línea, sin conexión no pide iniciarla en local", async () => {
+    const fetchCaido = (async () => {
+      throw new TypeError("Failed to fetch");
+    }) as typeof fetch;
+
+    const resultado = await ejecutarCodigo("haus #P# & &", {
+      url: "https://junior-api.onrender.com",
+      fetch: fetchCaido,
+    });
+
+    expect(resultado.error?.tipo).toBe("SIN_CONEXION");
+    expect(resultado.error?.mensaje).not.toContain("mvn");
+    expect(resultado.error?.mensaje).toContain("en línea");
+  });
+
   it("reporta una respuesta que no es JSON como error de ejecución con su código HTTP", async () => {
     const resultado = await ejecutarCodigo("haus #P# & &", {
       fetch: fetchQueResponde(500, "<html>Internal Server Error</html>"),

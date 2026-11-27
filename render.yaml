@@ -1,0 +1,20 @@
+# Blueprint de Render para la API de Junior (https://render.com/docs/blueprint-spec).
+# Crea un servicio web gratuito con el Dockerfile de la raíz, desplegado desde la rama main.
+services:
+  - type: web
+    name: junior-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    envVars:
+      # Dominio del frontend en Vercel. Si el proyecto de Vercel tiene otro nombre, cámbialo aquí
+      # o en el panel de Render (varios orígenes se separan con comas).
+      - key: JUNIOR_CORS_ORIGENES
+        value: https://proyecto-lenguaje-junior*.vercel.app
+      # El plan gratuito tiene poca CPU: arrancar la JVM del intérprete tarda más que en local.
+      - key: JUNIOR_TIEMPO_LIMITE
+        value: 15s
+      - key: JUNIOR_MEMORIA_INTERPRETE
+        value: 96m
