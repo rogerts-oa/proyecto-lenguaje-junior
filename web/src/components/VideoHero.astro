@@ -25,7 +25,7 @@
     </video>
 
     <div class="video-hero__controles" hidden>
-      <button type="button" class="control-video" data-sonido aria-pressed="false">
+      <button type="button" class="control-video" data-sonido>
         <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true">
           <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor"></path>
           <path class="icono-silencio" d="m13 8 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -140,9 +140,20 @@
     controles.hidden = false;
     let pausadoPorUsuario = false;
 
+    // Solo nuestros subtítulos (WebVTT): algunos navegadores, como Safari, también exponen la pista
+    // de subtítulos que trae el mp4 y podrían mostrarla duplicada o sin el estilo del sitio.
+    const pistaPropia = video.querySelector("track")?.track;
+    const soloSubtitulosPropios = () => {
+      for (const pista of Array.from(video.textTracks)) {
+        pista.mode = pista === pistaPropia ? "showing" : "disabled";
+      }
+    };
+    soloSubtitulosPropios();
+    video.textTracks.addEventListener("addtrack", soloSubtitulosPropios);
+
+    // La etiqueta cambia con el estado (sin aria-pressed, que la contradiría para un lector de pantalla).
     const mostrarSonido = () => {
       const conSonido = !video.muted;
-      botonSonido.setAttribute("aria-pressed", String(conSonido));
       botonSonido.querySelector("[data-etiqueta-sonido]")!.textContent = conSonido ? "Silenciar" : "Activar sonido";
       botonSonido.querySelector(".icono-silencio")?.classList.toggle("hidden", conSonido);
       botonSonido.querySelector(".icono-sonido")?.classList.toggle("hidden", !conSonido);

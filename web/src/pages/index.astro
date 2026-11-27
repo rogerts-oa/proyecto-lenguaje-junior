@@ -63,7 +63,7 @@ const preguntas = [
   {
     pregunta: "¿Qué pasa cuando ejecuto un programa?",
     respuesta:
-      "El código va a la API del proyecto, que lo ejecuta con el intérprete de Junior y te devuelve su salida o el error con su línea y columna.",
+      "El código va a la API del proyecto, que lo ejecuta con el intérprete de Junior y te devuelve su salida o el error, con su línea y columna cuando el problema está en tu código.",
   },
 ];
 ---
@@ -275,8 +275,8 @@ const preguntas = [
     background-color: var(--color-superficie);
     font-size: 0.8125rem;
     color: var(--color-sx-palabra);
-    overflow-x: auto;
-    white-space: nowrap;
+    /* En pantallas angostas el fragmento se ajusta: nunca se esconde su final. */
+    overflow-wrap: anywhere;
   }
   @media (min-width: 1024px) {
     .flujo {
