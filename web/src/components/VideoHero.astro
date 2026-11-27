@@ -1,0 +1,223 @@
+---
+/**
+ * Video del equipo en el hero: se reproduce solo, en silencio y con subtítulos.
+ * Botones para activar el sonido y pausar. Con prefers-reduced-motion no arranca solo.
+ * Sin JavaScript quedan los controles nativos del navegador.
+ */
+---
+
+<figure class="video-hero">
+  <div class="video-hero__marco">
+    <video
+      class="video-hero__video"
+      src="/video/junior-tu-hogar-en-codigo.mp4"
+      poster="/video/junior-tu-hogar-en-codigo-portada.webp"
+      width="1280"
+      height="720"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      controls
+      aria-label="Video: Junior, tu hogar en código"
+    >
+      <track kind="captions" src="/video/junior-tu-hogar-en-codigo.vtt" srclang="es" label="Español" default />
+    </video>
+
+    <div class="video-hero__controles" hidden>
+      <button type="button" class="control-video" data-sonido>
+        <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true">
+          <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor"></path>
+          <path class="icono-silencio" d="m13 8 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          ></path>
+          <path
+            class="icono-sonido hidden"
+            d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.4 6.4 0 0 1 0 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+        </svg>
+        <span data-etiqueta-sonido>Activar sonido</span>
+      </button>
+      <button type="button" class="control-video" data-pausa aria-label="Pausar video">
+        <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true">
+          <g class="icono-pausa"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"></rect><rect
+              x="11.8"
+              y="4"
+              width="3.2"
+              height="12"
+              rx="1"
+              fill="currentColor"></rect></g>
+          <path class="icono-reproducir hidden" d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L7.2 3.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figcaption class="mt-3 text-sm text-secundario">El lenguaje de programación Junior en 54 segundos.</figcaption>
+</figure>
+
+<style>
+  .video-hero__marco {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    border: 1px solid rgb(255 255 255 / 0.7);
+    background-color: #f3f2f5;
+    box-shadow:
+      0 1px 2px rgb(31 29 36 / 0.06),
+      0 28px 56px -28px rgb(91 58 110 / 0.45);
+  }
+  .video-hero__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .video-hero__video::cue {
+    background-color: rgb(31 29 36 / 0.78);
+    color: #ffffff;
+    font-family: "Noto Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.95em;
+    line-height: 1.35;
+  }
+  .video-hero__controles {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .video-hero__controles[hidden] {
+    display: none;
+  }
+  .control-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgb(31 29 36 / 0.08);
+    background-color: rgb(255 255 255 / 0.92);
+    color: var(--color-tinta);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    box-shadow: 0 6px 16px -8px rgb(31 29 36 / 0.35);
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ease-salida),
+      transform 100ms ease-out;
+  }
+  .control-video:hover {
+    background-color: #ffffff;
+  }
+  .control-video:active {
+    transform: scale(0.96);
+  }
+  .control-video[data-pausa] {
+    width: 2.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .control-video:active {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>(".video-hero__video");
+  const controles = document.querySelector<HTMLElement>(".video-hero__controles");
+  const botonSonido = document.querySelector<HTMLButtonElement>("[data-sonido]");
+  const botonPausa = document.querySelector<HTMLButtonElement>("[data-pausa]");
+
+  if (video && controles && botonSonido && botonPausa) {
+    // Con JavaScript, los controles propios reemplazan a los nativos.
+    video.controls = false;
+    controles.hidden = false;
+    let pausadoPorUsuario = false;
+
+    // Solo nuestros subtítulos (WebVTT): algunos navegadores, como Safari, también exponen la pista
+    // de subtítulos que trae el mp4 y podrían mostrarla duplicada o sin el estilo del sitio.
+    const pistaPropia = video.querySelector("track")?.track;
+    const soloSubtitulosPropios = () => {
+      for (const pista of Array.from(video.textTracks)) {
+        pista.mode = pista === pistaPropia ? "showing" : "disabled";
+      }
+    };
+    soloSubtitulosPropios();
+    video.textTracks.addEventListener("addtrack", soloSubtitulosPropios);
+
+    // La etiqueta cambia con el estado (sin aria-pressed, que la contradiría para un lector de pantalla).
+    const mostrarSonido = () => {
+      const conSonido = !video.muted;
+      botonSonido.querySelector("[data-etiqueta-sonido]")!.textContent = conSonido ? "Silenciar" : "Activar sonido";
+      botonSonido.querySelector(".icono-silencio")?.classList.toggle("hidden", conSonido);
+      botonSonido.querySelector(".icono-sonido")?.classList.toggle("hidden", !conSonido);
+    };
+    const mostrarPausa = () => {
+      const pausado = video.paused;
+      botonPausa.setAttribute("aria-label", pausado ? "Reproducir video" : "Pausar video");
+      botonPausa.querySelector(".icono-pausa")?.classList.toggle("hidden", pausado);
+      botonPausa.querySelector(".icono-reproducir")?.classList.toggle("hidden", !pausado);
+    };
+
+    // play() se rechaza si el navegador lo bloquea o si una pausa lo interrumpe: no es un error.
+    const reproducir = () => {
+      video.play().catch(mostrarPausa);
+    };
+    // Distingue la pausa que hace la página al salir de pantalla de la que pide la persona
+    // (botón, teclas multimedia o controles del sistema).
+    let pausaAutomatica = false;
+
+    botonSonido.addEventListener("click", () => {
+      video.muted = !video.muted;
+      // Al activar el sonido, la narración empieza desde el principio.
+      if (!video.muted) {
+        video.currentTime = 0;
+        reproducir();
+      }
+      mostrarSonido();
+    });
+    botonPausa.addEventListener("click", () => {
+      if (video.paused) {
+        reproducir();
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener("play", () => {
+      pausadoPorUsuario = false;
+      mostrarPausa();
+    });
+    video.addEventListener("pause", () => {
+      if (!pausaAutomatica) pausadoPorUsuario = true;
+      pausaAutomatica = false;
+      mostrarPausa();
+    });
+    video.addEventListener("volumechange", mostrarSonido);
+
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!sinMovimiento) {
+      // Se reproduce solo mientras está en pantalla, y respeta una pausa de la persona.
+      new IntersectionObserver(
+        (entradas) => {
+          // Si un desplazamiento rápido junta varias entradas, la última es el estado actual.
+          const entrada = entradas[entradas.length - 1];
+          if (entrada.isIntersecting) {
+            if (!pausadoPorUsuario) reproducir();
+          } else if (!video.paused) {
+            pausaAutomatica = true;
+            video.pause();
+          }
+        },
+        { threshold: 0.35 },
+      ).observe(video);
+    }
+    mostrarSonido();
+    mostrarPausa();
+  }
+</script>

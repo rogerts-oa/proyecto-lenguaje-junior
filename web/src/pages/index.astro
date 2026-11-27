@@ -1,28 +1,364 @@
 ---
+import EjemploInteractivo from "../components/EjemploInteractivo.astro";
+import VideoHero from "../components/VideoHero.astro";
+import ejemploTemperatura from "../ejemplos/temperatura.jr?raw";
 import Base from "../layouts/Base.astro";
+
+const pasos = [
+  {
+    titulo: "Una señal",
+    codigo: "beiEreignis sala.detector.bewegung &",
+    texto: "Un sensor de la sala detecta movimiento.",
+  },
+  {
+    titulo: "Una condición",
+    codigo: "lage ~hora >= 22:30~ &",
+    texto: "El programa revisa si ya es de noche.",
+  },
+  {
+    titulo: "Una acción",
+    codigo: "einschalten sala.lampara;",
+    texto: "Y responde: enciende la lámpara.",
+  },
+];
+
+const simbolos = [
+  { simbolo: "&", leido: "ampersand", nombre: "Bloques", texto: "Abre y cierra un bloque de instrucciones, como las llaves." },
+  { simbolo: "~", leido: "virgulilla", nombre: "Condiciones", texto: "Encierra una condición o agrupa una operación." },
+  { simbolo: "^", leido: "acento circunflejo", nombre: "Colecciones", texto: "Reúne varios dispositivos en una sola instrucción." },
+  { simbolo: "#", leido: "almohadilla", nombre: "Textos", texto: "Encierra un texto, como las comillas." },
+];
+
+const vocabulario: Array<[string, string]> = [
+  ["Programa", "haus"],
+  ["Variable", "wert"],
+  ["Asignación", "setzen"],
+  ["Decisión", "lage · zweig · ersatzweg"],
+  ["Ciclo", "regelkreis"],
+  ["Mostrar un valor", "melden"],
+  ["Habitación", "zimmer"],
+  ["Dispositivo", "geraet"],
+  ["Evento", "beiEreignis"],
+  ["Encender", "einschalten"],
+];
+
+const tipos: Array<[string, string, string]> = [
+  ["pegel", "Números enteros o decimales", "20.0"],
+  ["meldung", "Textos", "#Hola#"],
+  ["schaltzustand", "Encendido o apagado", "an · aus"],
+  ["zeitpunkt", "Horas del día", "22:30"],
+];
+
+const preguntas = [
+  {
+    pregunta: "¿Necesito saber programar?",
+    respuesta:
+      "Ayuda conocer variables, condiciones y ciclos. El tutorial te muestra cómo se escriben en Junior, tema por tema.",
+  },
+  {
+    pregunta: "¿Junior controla una casa de verdad?",
+    respuesta:
+      "No. Junior describe automatizaciones y su intérprete revisa que tengan sentido, pero no se conecta a dispositivos reales.",
+  },
+  {
+    pregunta: "¿Qué pasa cuando ejecuto un programa?",
+    respuesta:
+      "El código va a la API del proyecto, que lo ejecuta con el intérprete de Junior y te devuelve su salida o el error, con su línea y columna cuando el problema está en tu código.",
+  },
+];
 ---
 
 <Base
   titulo="Junior"
-  descripcion="Junior es un lenguaje de programación con palabras en alemán y delimitadores propios. Escribe tus programas y ejecútalos con su intérprete real."
+  descripcion="Junior es un lenguaje de programación con palabras en alemán y símbolos propios. Aprende su sintaxis en lecciones cortas y ejecuta tus programas con su intérprete real."
 >
-  <section class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
-    <h1 class="text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-6xl">
-      Junior: tu hogar en código
-    </h1>
-    <p class="mt-5 max-w-[60ch] text-lg leading-relaxed text-secundario">
-      Un lenguaje de programación con palabras en alemán y delimitadores propios: <code class="pastilla"
-        >&amp;</code
-      > abre y cierra bloques, <code class="pastilla">~</code> agrupa condiciones y <code class="pastilla"
-        >#</code
-      > encierra textos.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="/editor" class="boton boton-primario">Abrir el editor</a>
-      <a href="/tutorial" class="boton boton-secundario">Ver el tutorial</a>
+  <section aria-labelledby="titulo-junior">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14 lg:pt-12 lg:pb-24"
+    >
+      <div>
+        <h1
+          id="titulo-junior"
+          class="text-[2.75rem] leading-[1.02] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]"
+        >
+          Junior: tu hogar en código
+        </h1>
+        <p class="mt-5 max-w-[44ch] text-lg leading-relaxed text-secundario sm:text-xl">
+          Un lenguaje de programación con palabras en alemán y símbolos propios. Aprende su sintaxis en lecciones
+          cortas y ejecuta tus programas con su intérprete real.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/tutorial" class="boton boton-primario boton-grande">Empezar el tutorial</a>
+          <a href="/editor" class="boton boton-secundario boton-grande">Abrir el editor</a>
+        </div>
+        <p class="mt-5 text-sm text-secundario">8 lecciones cortas · ejemplos que puedes editar · ejecución real</p>
+      </div>
+      <VideoHero />
     </div>
-    <p class="mt-10 text-sm text-secundario">
-      La presentación completa de Junior, con su video, está en construcción.
-    </p>
+  </section>
+
+  <section aria-labelledby="titulo-senal" class="border-y border-borde bg-superficie">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+      <div class="max-w-2xl">
+        <h2 id="titulo-senal" class="text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
+          Una señal, una condición, una acción
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-secundario">
+          Junior describe lo que pasa en una casa inteligente: algo ocurre, el programa revisa una condición y
+          responde. Con esa idea aprendes lo esencial de cualquier lenguaje: variables, decisiones, ciclos y salida.
+        </p>
+      </div>
+      <ol class="flujo mt-10">
+        {
+          pasos.map((paso) => (
+            <li class="flujo__paso">
+              <h3 class="text-base font-bold">{paso.titulo}</h3>
+              <code class="flujo__codigo">{paso.codigo}</code>
+              <p class="text-[0.9375rem] leading-relaxed text-secundario">{paso.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-identidad">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+      <div class="max-w-2xl">
+        <h2 id="titulo-identidad" class="text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
+          Un lenguaje con identidad propia
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-secundario">
+          Cuatro símbolos ordenan todo el programa. El mismo símbolo abre y cierra cada construcción.
+        </p>
+      </div>
+
+      <ul class="simbolos mt-10">
+        {
+          simbolos.map((s) => (
+            <li class="simbolos__item">
+              <span class="simbolos__glifo" aria-hidden="true">
+                {s.simbolo}
+              </span>
+              <h3 class="mt-3 font-bold">
+                <span class="sr-only">{s.leido} ({s.simbolo}): </span>
+                {s.nombre}
+              </h3>
+              <p class="mt-1 text-[0.9375rem] leading-relaxed text-secundario">{s.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h3 class="text-xl font-bold tracking-[-0.01em]">Una palabra en alemán para cada idea</h3>
+          <table class="tabla-vocabulario mt-4">
+            <thead>
+              <tr>
+                <th scope="col">Idea</th>
+                <th scope="col">En Junior</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                vocabulario.map(([idea, palabra]) => (
+                  <tr>
+                    <td>{idea}</td>
+                    <td>
+                      <code class="pastilla">{palabra}</code>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold tracking-[-0.01em]">Cuatro tipos de datos</h3>
+          <dl class="tipos mt-4">
+            {
+              tipos.map(([tipo, descripcion, ejemplo]) => (
+                <div class="tipos__fila">
+                  <dt>
+                    <code class="pastilla">{tipo}</code>
+                  </dt>
+                  <dd class="text-[0.9375rem] text-secundario">{descripcion}</dd>
+                  <dd class="tipos__ejemplo">{ejemplo}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-6 text-[0.9375rem] leading-relaxed text-secundario">
+            Las decisiones siempre tienen tres caminos: <code class="pastilla">lage</code>,
+            <code class="pastilla">zweig</code> y <code class="pastilla">ersatzweg</code>. Los ciclos usan
+            <code class="pastilla">regelkreis</code> y la salida, <code class="pastilla">melden</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-pruebalo" class="border-y border-borde bg-superficie">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14 lg:py-24">
+      <div>
+        <h2 id="titulo-pruebalo" class="text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
+          Pruébalo aquí mismo
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-secundario">
+          Este programa decide qué mensaje mostrar según la temperatura. Cambia el 30 por otro valor y presiona
+          Ejecutar.
+        </p>
+        <p class="mt-4 text-[0.9375rem] leading-relaxed text-secundario">
+          La respuesta no está escrita de antemano: viene del intérprete de Junior, hecho en Java con ANTLR4.
+        </p>
+      </div>
+      <EjemploInteractivo codigo={ejemploTemperatura} etiqueta="Ejemplo de Junior en la página de inicio" nivelTitulo={3} />
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-preguntas">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+      <h2 id="titulo-preguntas" class="text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">Antes de empezar</h2>
+      <dl class="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+        {
+          preguntas.map((p) => (
+            <div>
+              <dt class="font-bold">{p.pregunta}</dt>
+              <dd class="mt-2 text-[0.9375rem] leading-relaxed text-secundario">{p.respuesta}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-cierre" class="px-4 pb-16 sm:px-6 lg:pb-24">
+    <div class="cierre mx-auto max-w-7xl">
+      <h2 id="titulo-cierre" class="text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
+        Aprende Junior en 8 lecciones cortas
+      </h2>
+      <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-secundario">
+        Empieza por la sintaxis básica y termina escribiendo tus propios programas en el editor.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/tutorial" class="boton boton-primario boton-grande">Empezar el tutorial</a>
+        <a href="/editor" class="boton boton-secundario boton-grande">Abrir el editor</a>
+      </div>
+    </div>
   </section>
 </Base>
+
+<style>
+  .flujo {
+    display: grid;
+    border: 1px solid var(--color-borde);
+    border-radius: 1rem;
+    background-color: var(--color-fondo);
+  }
+  .flujo__paso {
+    position: relative;
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
+    padding: 1.5rem;
+  }
+  .flujo__paso + .flujo__paso {
+    border-top: 1px solid var(--color-borde);
+  }
+  .flujo__codigo {
+    justify-self: start;
+    max-width: 100%;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+    font-size: 0.8125rem;
+    color: var(--color-sx-palabra);
+    /* En pantallas angostas el fragmento se ajusta: nunca se esconde su final. */
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 1024px) {
+    .flujo {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .flujo__paso + .flujo__paso {
+      border-top: 0;
+      border-left: 1px solid var(--color-borde);
+    }
+    /* Flecha entre pasos: la señal se convierte en condición y luego en acción. */
+    .flujo__paso + .flujo__paso::before {
+      content: "";
+      position: absolute;
+      top: 1.75rem;
+      left: -0.4rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-top: 1px solid var(--color-borde);
+      border-right: 1px solid var(--color-borde);
+      background-color: var(--color-fondo);
+      transform: rotate(45deg);
+    }
+  }
+
+  .simbolos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .simbolos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .simbolos__item {
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-tinta);
+  }
+  .simbolos__glifo {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 9vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-sx-delimitador);
+  }
+
+  .tabla-vocabulario {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .tabla-vocabulario th,
+  .tabla-vocabulario td {
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+  }
+  .tabla-vocabulario th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-secundario);
+  }
+
+  .tipos__fila {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-borde);
+  }
+  .tipos__ejemplo {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-sx-numero);
+  }
+
+  .cierre {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: 1.25rem;
+    background-color: var(--color-ciruela-tenue);
+    border: 1px solid color-mix(in oklab, var(--color-ciruela) 15%, white);
+  }
+</style>

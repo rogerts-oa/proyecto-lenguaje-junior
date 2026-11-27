@@ -7,15 +7,19 @@ interface Props {
   codigo: string;
   /** Nombre accesible del editor, p. ej. "Ejemplo de tipos de datos". */
   etiqueta: string;
+  /** Nivel del título "Ejemplo" según dónde se use (la consola queda un nivel abajo). */
+  nivelTitulo?: 2 | 3;
 }
 
-const { codigo, etiqueta } = Astro.props;
+const { codigo, etiqueta, nivelTitulo = 2 } = Astro.props;
+const Titulo = nivelTitulo === 3 ? "h3" : "h2";
+const Subtitulo = nivelTitulo === 3 ? "h4" : "h3";
 const idAyuda = `ayuda-teclado-${etiqueta.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
 <section class="panel ejemplo-interactivo overflow-hidden" data-ejemplo-interactivo data-etiqueta={etiqueta}>
   <header class="panel__cabecera gap-3">
-    <h2 class="text-sm font-semibold">Ejemplo</h2>
+    <Titulo class="text-sm font-semibold">Ejemplo</Titulo>
     <div class="flex items-center gap-2">
       <button type="button" class="boton boton-secundario boton-chico" data-restaurar disabled>
         Restaurar ejemplo
@@ -42,7 +46,7 @@ const idAyuda = `ayuda-teclado-${etiqueta.toLowerCase().replace(/[^a-z0-9]+/g, "
   <div class="border-t border-borde" data-panel-consola data-estado="inactiva">
     <div class="panel__cabecera justify-start gap-2.5">
       <span class="led" aria-hidden="true"></span>
-      <h3 class="text-sm font-semibold">Consola</h3>
+      <Subtitulo class="text-sm font-semibold">Consola</Subtitulo>
       <span class="consola-estado ml-auto text-xs font-medium text-secundario" data-consola-estado aria-live="polite"
         >Lista para ejecutar</span
       >
