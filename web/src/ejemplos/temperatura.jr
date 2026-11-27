@@ -1,0 +1,13 @@
+haus #Hola, Junior# &
+    wert pegel temperatura = 30;
+
+    lage ~temperatura > 28~ &
+        melden #Hace calor: enciende el clima#;
+    &
+    zweig ~temperatura < 18~ &
+        melden #Hace frío: abrígate#;
+    &
+    ersatzweg &
+        melden #La temperatura es agradable#;
+    &
+&
