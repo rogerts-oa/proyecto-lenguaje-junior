@@ -1,0 +1,184 @@
+---
+import { getCollection, render } from "astro:content";
+import EjemploInteractivo from "../../components/EjemploInteractivo.astro";
+import Base from "../../layouts/Base.astro";
+import { ordenar, vecinas } from "../../lib/lecciones";
+
+const ejemplos = import.meta.glob<string>("../../ejemplos/lecciones/*.jr", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+export async function getStaticPaths() {
+  const entradas = await getCollection("lecciones");
+  const lecciones = ordenar(entradas.map((entrada) => ({ id: entrada.id, orden: entrada.data.orden, entrada })));
+  return lecciones.map((leccion) => ({ params: { leccion: leccion.id }, props: { id: leccion.id } }));
+}
+
+const { id } = Astro.props;
+const entradas = await getCollection("lecciones");
+const lecciones = ordenar(
+  entradas.map((entrada) => ({ id: entrada.id, orden: entrada.data.orden, titulo: entrada.data.titulo, entrada })),
+);
+const posicion = lecciones.findIndex((leccion) => leccion.id === id);
+const actual = lecciones[posicion];
+const { anterior, siguiente } = vecinas(lecciones, id);
+const { titulo, resumen, ejemplo, pruebalo } = actual.entrada.data;
+
+const codigo = ejemplos[`../../ejemplos/lecciones/${ejemplo}.jr`];
+if (codigo === undefined) {
+  throw new Error(`La lección "${id}" apunta a src/ejemplos/lecciones/${ejemplo}.jr, que no existe.`);
+}
+
+const { Content } = await render(actual.entrada);
+const progreso = `Lección ${posicion + 1} de ${lecciones.length}`;
+---
+
+<Base titulo={`${titulo} · Tutorial`} descripcion={resumen}>
+  <div class="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-14 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
+    <aside class="lg:pt-2">
+      <details class="indice-lecciones lg:hidden">
+        <summary class="boton boton-secundario h-auto w-full justify-between py-2.5 text-left whitespace-normal">
+          <span class="min-w-0">{progreso} · {titulo}</span>
+          <svg viewBox="0 0 16 16" class="flecha h-4 w-4 shrink-0" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+        <ol class="mt-2 rounded-xl border border-borde bg-superficie p-1.5">
+          {
+            lecciones.map((leccion, indice) => (
+              <li>
+                <a
+                  href={`/tutorial/${leccion.id}`}
+                  aria-current={leccion.id === id ? "page" : undefined}
+                  class="enlace-leccion"
+                >
+                  <span class="numero-leccion">{indice + 1}</span>
+                  {leccion.titulo}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </details>
+
+      <nav aria-label="Lecciones" class="sticky top-6 hidden lg:block">
+        <a href="/tutorial" class="text-sm font-semibold text-secundario hover:text-tinta">Tutorial</a>
+        <p class="mt-0.5 text-xs text-secundario">{progreso}</p>
+        <ol class="mt-3 space-y-0.5">
+          {
+            lecciones.map((leccion, indice) => (
+              <li>
+                <a
+                  href={`/tutorial/${leccion.id}`}
+                  aria-current={leccion.id === id ? "page" : undefined}
+                  class="enlace-leccion"
+                >
+                  <span class="numero-leccion">{indice + 1}</span>
+                  {leccion.titulo}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="mt-6 min-w-0 lg:mt-0">
+      <h1 class="text-4xl leading-[1.1] font-extrabold tracking-[-0.025em]">{titulo}</h1>
+      <div class="prosa mt-5">
+        <Content />
+      </div>
+
+      <div class="mt-8">
+        <EjemploInteractivo codigo={codigo} etiqueta={`Ejemplo de ${titulo.toLowerCase()}`} />
+        <p class="pruebalo mt-3 text-[0.9375rem] text-secundario">
+          <strong class="font-semibold text-tinta">Pruébalo:</strong>{" "}{pruebalo}
+        </p>
+      </div>
+
+      <nav aria-label="Lección anterior y siguiente" class="mt-12 grid gap-3 border-t border-borde pt-6 sm:grid-cols-2">
+        {
+          anterior ? (
+            <a href={`/tutorial/${anterior.id}`} class="enlace-vecina">
+              <span class="text-xs text-secundario">Anterior</span>
+              <span class="font-semibold">{anterior.titulo}</span>
+            </a>
+          ) : (
+            <a href="/tutorial" class="enlace-vecina">
+              <span class="text-xs text-secundario">Volver</span>
+              <span class="font-semibold">Todas las lecciones</span>
+            </a>
+          )
+        }
+        {
+          siguiente ? (
+            <a href={`/tutorial/${siguiente.id}`} class="enlace-vecina sm:items-end sm:text-right">
+              <span class="text-xs text-secundario">Siguiente</span>
+              <span class="font-semibold">{siguiente.titulo}</span>
+            </a>
+          ) : (
+            <a href="/editor" class="enlace-vecina sm:items-end sm:text-right">
+              <span class="text-xs text-secundario">Terminaste el tutorial</span>
+              <span class="font-semibold">Escribe tu propio programa en el editor</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+  .enlace-leccion {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-tinta);
+  }
+  .enlace-leccion:hover {
+    background-color: color-mix(in oklab, var(--color-ciruela) 6%, transparent);
+  }
+  .enlace-leccion[aria-current="page"] {
+    background-color: var(--color-ciruela-tenue);
+    color: var(--color-ciruela);
+    font-weight: 600;
+  }
+  .numero-leccion {
+    min-width: 1ch;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-secundario);
+  }
+  [aria-current="page"] > .numero-leccion {
+    color: var(--color-ciruela);
+  }
+
+  .indice-lecciones > summary {
+    list-style: none;
+  }
+  .indice-lecciones > summary::-webkit-details-marker {
+    display: none;
+  }
+  .indice-lecciones[open] .flecha {
+    transform: rotate(180deg);
+  }
+
+  .enlace-vecina {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+    background-color: var(--color-superficie);
+    transition: border-color 150ms var(--ease-salida);
+  }
+  .enlace-vecina:hover {
+    border-color: var(--color-borde-fuerte);
+  }
+</style>

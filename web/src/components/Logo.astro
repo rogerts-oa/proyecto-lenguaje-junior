@@ -1,0 +1,53 @@
+---
+/**
+ * Logotipo de Junior: una casa que contiene un `&`, el delimitador de bloques
+ * del lenguaje ("tu hogar en código"). `completo` añade el nombre.
+ */
+interface Props {
+  variante?: "completo" | "isotipo";
+  class?: string;
+}
+
+const { variante = "completo", class: clase = "" } = Astro.props;
+---
+
+<span class:list={["inline-flex items-center gap-2", clase]}>
+  <svg
+    class="h-8 w-8 shrink-0"
+    viewBox="0 0 40 40"
+    role={variante === "isotipo" ? "img" : undefined}
+    aria-hidden={variante === "completo" ? "true" : undefined}
+    aria-label={variante === "isotipo" ? "Junior" : undefined}
+  >
+    <path
+      d="M5.5 18.5 20 6l14.5 12.5"
+      fill="none"
+      stroke="#5b3a6e"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      d="M10 16v16.5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V16"
+      fill="none"
+      stroke="#5b3a6e"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <text
+      x="20"
+      y="31"
+      text-anchor="middle"
+      font-family="'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif"
+      font-weight="800"
+      font-size="16"
+      fill="#a3346f">&amp;</text
+    >
+  </svg>
+  {
+    variante === "completo" && (
+      <span class="text-[1.375rem] leading-none font-extrabold tracking-[-0.02em] text-tinta">
+        Junior
+      </span>
+    )
+  }
+</span>

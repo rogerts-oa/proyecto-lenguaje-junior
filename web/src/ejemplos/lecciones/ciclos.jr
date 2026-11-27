@@ -1,0 +1,17 @@
+haus #Ciclos# &
+    // Factorial de 5: 5 * 4 * 3 * 2 * 1
+    wert pegel n = 5;
+    wert pegel factorial = 1;
+    regelkreis ~n > 1~ &
+        setzen factorial = factorial * n;
+        setzen n = n - 1;
+    &
+    melden #5! = # + factorial;
+
+    // Tabla del 7, del 1 al 5
+    wert pegel i = 1;
+    regelkreis ~i <= 5~ &
+        melden #7 x # + i + # = # + 7 * i;
+        setzen i = i + 1;
+    &
+&

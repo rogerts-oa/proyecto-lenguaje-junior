@@ -1,0 +1,9 @@
+haus #Mi primer programa# &
+    // Todo programa empieza con haus, su nombre entre # y un bloque.
+    // Cada instrucción termina en punto y coma.
+    melden #Hola, Junior#;
+
+    /* Un comentario también puede
+       ocupar varias líneas. */
+    melden #El bloque se abre y se cierra con el mismo símbolo: &#;
+&

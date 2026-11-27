@@ -23,3 +23,17 @@ dist/
 # Logs
 *.log
 npm-debug.log*
+
+# Astro
+.astro/
+
+# Skills y herramientas de asistentes (solo locales)
+.claude/
+.superpowers/
+.impeccable/
+.agents/
+
+# Documentación interna: en el repositorio solo queda el README.md general
+docs/
+/*.md
+!/README.md

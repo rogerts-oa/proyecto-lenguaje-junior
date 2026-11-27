@@ -1,0 +1,13 @@
+haus #Decisiones# &
+    wert pegel calificacion = 64;
+
+    lage ~calificacion >= 70~ &
+        melden #Aprobado#;
+    &
+    zweig ~calificacion >= 60~ &
+        melden #Tienes derecho a examen extraordinario#;
+    &
+    ersatzweg &
+        melden #Reprobado#;
+    &
+&

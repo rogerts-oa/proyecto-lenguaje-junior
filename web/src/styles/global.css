@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+/* Identidad tomada del video del equipo: gris claro, onda malva → rosa, tinta casi negra. */
+@theme {
+  --font-sans: "Noto Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Noto Sans Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-fondo: #f4f3f6;
+  --color-superficie: #ffffff;
+  --color-tinta: #1f1d24;
+  --color-secundario: #5e5a66;
+  --color-borde: #dcd8e2;
+  --color-borde-fuerte: #c7c1cf;
+  --color-pastilla: #ebe8ef;
+
+  --color-ciruela: #5b3a6e;
+  --color-ciruela-hondo: #482d58;
+  --color-ciruela-tenue: #efe8f3;
+  --color-malva: #a59ba8;
+  --color-rosa: #e6d3dc;
+
+  --color-error: #b3261e;
+  --color-error-tenue: #fbeceb;
+  --color-exito: #2e7d4f;
+  --color-exito-tenue: #e8f4ec;
+
+  --color-sx-palabra: #6b3f8a;
+  --color-sx-tipo: #2f5f7f;
+  --color-sx-categoria: #8c3a62;
+  --color-sx-delimitador: #a3346f;
+  --color-sx-texto: #2e7d4f;
+  --color-sx-numero: #9a4a1c;
+  --color-sx-comentario: #75707d;
+
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-borde-fuerte) transparent;
+    accent-color: var(--color-ciruela);
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-ciruela) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ciruela);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  code,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* Botones: la respuesta visual ocurre al presionar, no al soltar. */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.625rem;
+    border: 1px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ease-salida),
+      border-color 150ms var(--ease-salida),
+      color 150ms var(--ease-salida),
+      transform 100ms ease-out;
+  }
+  .boton:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+  .boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .boton[aria-disabled="true"] {
+    cursor: progress;
+    opacity: 0.8;
+  }
+
+  .boton-primario {
+    background-color: var(--color-ciruela);
+    color: #ffffff;
+  }
+  .boton-primario:hover:not(:disabled) {
+    background-color: var(--color-ciruela-hondo);
+  }
+
+  .boton-grande {
+    min-height: 3rem;
+    padding: 0 1.375rem;
+    font-size: 1rem;
+  }
+
+  .boton-secundario {
+    background-color: var(--color-superficie);
+    border-color: var(--color-borde);
+    color: var(--color-tinta);
+  }
+  .boton-secundario:hover:not(:disabled) {
+    border-color: var(--color-borde-fuerte);
+    background-color: #faf9fb;
+  }
+
+  .pastilla {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.4em;
+    border-radius: 0.375rem;
+    background-color: var(--color-pastilla);
+    border: 1px solid var(--color-borde);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Texto de las lecciones (Markdown). */
+.prosa {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.prosa > * + * {
+  margin-top: 1em;
+}
+.prosa h2 {
+  margin-top: 2em;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.prosa h2 + * {
+  margin-top: 0.5em;
+}
+.prosa ul,
+.prosa ol {
+  padding-left: 1.25rem;
+}
+.prosa ul {
+  list-style: disc;
+}
+.prosa ol {
+  list-style: decimal;
+}
+.prosa li + li {
+  margin-top: 0.375em;
+}
+.prosa li::marker {
+  color: var(--color-secundario);
+}
+.prosa strong {
+  font-weight: 650;
+}
+.prosa a {
+  color: var(--color-ciruela);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prosa :not(pre) > code {
+  font-size: 0.875em;
+  padding: 0.1em 0.4em;
+  border-radius: 0.375rem;
+  background-color: var(--color-pastilla);
+  border: 1px solid var(--color-borde);
+  overflow-wrap: anywhere;
+}
+.prosa pre {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.625rem;
+  background-color: var(--color-superficie);
+  font: 0.875rem/1.65 var(--font-mono);
+  overflow-x: auto;
+}
+.prosa table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prosa th,
+.prosa td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+  vertical-align: top;
+}
+.prosa th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+/* Paneles, consola y "la señal": compartidos por el editor y las lecciones del tutorial. */
+  .panel {
+    border: 1px solid var(--color-borde);
+    border-radius: 0.875rem;
+    background-color: var(--color-superficie);
+  }
+  .panel:focus-within {
+    border-color: var(--color-borde-fuerte);
+  }
+  /* El editor oculta su contorno propio: el panel muestra el foco de teclado. */
+  .panel:has(.cm-editor.cm-focused) {
+    border-color: var(--color-ciruela);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ciruela) 18%, transparent);
+  }
+  .panel__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--color-borde);
+    background-color: #fcfbfd;
+  }
+
+
+  .atajo {
+    font: 500 0.75rem/1 var(--font-sans);
+    padding: 0.25rem 0.375rem;
+    border-radius: 0.375rem;
+    background-color: rgb(255 255 255 / 0.16);
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .boton-chico {
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .consola {
+    font-family: var(--font-mono);
+    font-size: 0.84375rem;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+  }
+  .linea-consola {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .linea-consola--programa {
+    color: var(--color-secundario);
+  }
+  .linea-consola--entra {
+    animation: linea-entra 180ms var(--ease-salida) backwards;
+    animation-delay: var(--retraso, 0ms);
+  }
+  @keyframes linea-entra {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+
+  .tarjeta-error {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid color-mix(in oklab, var(--color-error) 30%, white);
+    border-radius: 0.625rem;
+    background-color: var(--color-error-tenue);
+    font-family: var(--font-sans);
+    animation: linea-entra 200ms var(--ease-salida) backwards;
+  }
+  .tarjeta-error__titulo {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-error);
+  }
+  .tarjeta-error__ubicacion {
+    font-weight: 500;
+    color: var(--color-tinta);
+  }
+  .tarjeta-error__mensaje {
+    margin: 0.375rem 0 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-tinta);
+    overflow-wrap: anywhere;
+  }
+  .tarjeta-error__mensaje .pastilla {
+    background-color: var(--color-superficie);
+    white-space: nowrap;
+  }
+  .tarjeta-error__mensaje:last-child {
+    margin-bottom: 0;
+  }
+
+  /* "La señal": el LED pulsa mientras el intérprete trabaja y se asienta en el resultado. */
+  .led {
+    position: relative;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background-color: var(--color-borde-fuerte);
+    transition: background-color 200ms var(--ease-salida);
+  }
+  .led::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: inherit;
+    opacity: 0;
+  }
+  [data-estado="ejecutando"] .led {
+    background-color: var(--color-ciruela);
+  }
+  [data-estado="ejecutando"] .led::after {
+    animation: senal 1.1s var(--ease-salida) infinite;
+  }
+  [data-estado="exito"] .led {
+    background-color: var(--color-exito);
+    animation: asentar 320ms var(--ease-salida);
+  }
+  [data-estado="error"] .led {
+    background-color: var(--color-error);
+    animation: asentar 320ms var(--ease-salida);
+  }
+  [data-estado="exito"] .consola-estado {
+    color: var(--color-exito);
+  }
+  [data-estado="error"] .consola-estado {
+    color: var(--color-error);
+  }
+  @keyframes senal {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+  @keyframes asentar {
+    from {
+      transform: scale(1.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .linea-consola--entra,
+    .tarjeta-error,
+    [data-estado] .led,
+    [data-estado="ejecutando"] .led::after {
+      animation: none;
+    }
+  }

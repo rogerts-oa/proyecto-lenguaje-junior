@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { ordenar } from "../../lib/lecciones";
+
+const lecciones = ordenar(
+  (await getCollection("lecciones")).map((entrada) => ({ id: entrada.id, orden: entrada.data.orden, ...entrada.data })),
+);
+const primera = lecciones[0];
+---
+
+<Base
+  titulo="Tutorial"
+  descripcion="Aprende Junior en lecciones cortas: cada una explica un tema y trae un ejemplo que puedes editar y ejecutar."
+>
+  <section class="mx-auto w-full max-w-3xl flex-1 px-4 pt-10 pb-16 sm:px-6">
+    <h1 class="text-4xl leading-tight font-extrabold tracking-[-0.025em] sm:text-5xl">Tutorial de Junior</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-secundario">
+      Si ya sabes qué es una variable, una condición y un ciclo, aquí aprendes a escribirlos en Junior. Cada
+      lección es corta y trae un ejemplo que puedes cambiar y ejecutar con el intérprete real.
+    </p>
+    {
+      primera && (
+        <a href={`/tutorial/${primera.id}`} class="boton boton-primario mt-7">
+          Empezar con «{primera.titulo}»
+        </a>
+      )
+    }
+
+    <ol class="mt-12 divide-y divide-borde border-y border-borde">
+      {
+        lecciones.map((leccion, indice) => (
+          <li>
+            <a href={`/tutorial/${leccion.id}`} class="fila-leccion group">
+              <span class="fila-leccion__numero">{indice + 1}</span>
+              <span>
+                <span class="block font-semibold group-hover:text-ciruela">{leccion.titulo}</span>
+                <span class="mt-0.5 block text-[0.9375rem] leading-relaxed text-secundario">{leccion.resumen}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .fila-leccion {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0.25rem;
+  }
+  .fila-leccion__numero {
+    padding-top: 0.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ciruela);
+  }
+</style>
