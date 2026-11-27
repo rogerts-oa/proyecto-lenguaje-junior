@@ -8,7 +8,9 @@ Proyecto 2 (T4) de la asignatura **Lenguajes y Autómatas II**.
 
 ## Módulos
 
-1. **Landing page**: presentación del lenguaje.
+1. **Landing page** (`/`): presentación del lenguaje con el video del equipo (se reproduce en silencio
+   con subtítulos), su identidad, un ejemplo que se ejecuta con el intérprete real y accesos al
+   tutorial y al editor.
 2. **Tutorial interactivo**: sintaxis, tipos, operadores, decisiones, ciclos y E/S.
 3. **Editor en línea**: escritura y ejecución real de programas Junior contra el intérprete Java.
 
@@ -42,6 +44,7 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
 | `interprete/` | Intérprete Junior original (gramática ANTLR4, Visitor, `Main`). **Sin cambios.** |
 | `api/`        | API REST en Spring Boot que ejecuta el intérprete.                         |
 | `web/`        | Sitio en Astro + Tailwind: Inicio, Tutorial y Editor con consola.          |
+| `web/public/video/` | Video de presentación, su portada y sus subtítulos en WebVTT.       |
 | `web/src/ejemplos/` | Programas de ejemplo del sitio (el del editor y los de cada lección); una prueba los ejecuta con el intérprete. |
 | `web/src/content/lecciones/` | Teoría de cada lección del tutorial, en Markdown.                    |
 | `pom.xml`     | POM agregador: compila y prueba ambos módulos con un solo comando.         |
@@ -72,15 +75,16 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
    npm --prefix web install
    ```
 
-4. Iniciar el sitio y abrir `http://localhost:4321/editor`:
+4. Iniciar el sitio y abrir `http://localhost:4321`:
 
    ```bash
    npm --prefix web run dev
    ```
 
-   El editor abre con el ejemplo Fibonacci; presiona **Ejecutar** o Cmd/Ctrl+Enter.
-   El tutorial está en `http://localhost:4321/tutorial`: cada lección ejecuta su ejemplo al
-   abrirse y lo puedes editar y volver a ejecutar.
+   La landing está en `http://localhost:4321` (usa `localhost`, no `127.0.0.1`: el servidor de
+   desarrollo de Astro escucha solo en `localhost`). El editor, en `/editor`, abre con el ejemplo
+   Fibonacci; presiona **Ejecutar** o Cmd/Ctrl+Enter. El tutorial está en `/tutorial`: cada
+   lección ejecuta su ejemplo al abrirse y lo puedes editar y volver a ejecutar.
    Si la API está en otra dirección, copia `web/.env.example` a `web/.env` y ajusta
    `PUBLIC_API_URL`.
 
@@ -208,7 +212,7 @@ se copiaron; Maven los vuelve a generar a partir de `Junior.g4`.
 
 ## Pruebas
 
-`mvn install` (o `mvn test`) ejecuta 36 pruebas de Java; las de ejecución lanzan el
+`mvn install` (o `mvn test`) ejecuta 37 pruebas de Java; las de ejecución lanzan el
 intérprete real, sin simulaciones:
 
 - `EjecutorInterpreteTest`: programa válido, el `test.jr` original completo, error semántico
@@ -216,7 +220,7 @@ intérprete real, sin simulaciones:
 - `EjecucionControllerTest`: contrato HTTP/JSON, errores 400/413 y CORS.
 - `AnalizadorSalidaTest`: clasificación de errores léxicos, sintácticos, semánticos y de ejecución.
 - `LectorAcotadoTest`: lectura de la salida con límites y en UTF-8.
-- `EjemplosDelSitioTest`: cada programa de `web/src/ejemplos/` (incluidos los de las lecciones)
+- `EjemplosDelSitioTest`: cada programa de `web/src/ejemplos/` (el del editor, el de la landing y los de las lecciones)
   corre sin errores en el intérprete.
 
 `npm --prefix web test` ejecuta 67 pruebas del sitio (Vitest):
