@@ -1,9 +1,10 @@
-import type { ErrorJunior, ResultadoEjecucion } from "./api";
+import { apiEnLinea, type ErrorJunior, type ResultadoEjecucion } from "./api";
 import { modeloDeConsola, type ErrorEnConsola, type ModeloDeConsola } from "./consola";
 import type { EstadoConsola } from "./ejecucion";
 
 const COMANDO_API = "mvn -f api/pom.xml spring-boot:run";
 const LINEAS_ANIMADAS = 40;
+const ESPERA_ANTES_DEL_AVISO_MS = 4000;
 
 const TEXTOS_DE_ESTADO: Record<Exclude<EstadoConsola, "error">, string> = {
   inactiva: "Lista para ejecutar",
@@ -80,10 +81,19 @@ function tarjetaDeError(error: ErrorEnConsola, original: ErrorJunior, alIrAlErro
 export function crearVistaConsola(elementos: ElementosConsola, opciones: OpcionesConsola): VistaConsola {
   const { panel, estado, salida, pie, plantillaVacia } = elementos;
 
+  let temporizadorEspera: number | undefined;
+
   function ponerEstado(nuevo: EstadoConsola, textoDeError?: string): void {
+    window.clearTimeout(temporizadorEspera);
     panel.dataset.estado = nuevo;
     panel.setAttribute("aria-busy", String(nuevo === "ejecutando"));
     estado.textContent = nuevo === "error" ? (textoDeError ?? "Con errores") : TEXTOS_DE_ESTADO[nuevo];
+    // El intérprete en línea (plan gratuito) se duerme sin uso: la primera ejecución puede tardar.
+    if (nuevo === "ejecutando" && apiEnLinea()) {
+      temporizadorEspera = window.setTimeout(() => {
+        estado.textContent = "Despertando el intérprete, puede tardar hasta un minuto…";
+      }, ESPERA_ANTES_DEL_AVISO_MS);
+    }
     opciones.alCambiarEstado?.(nuevo);
   }
 
