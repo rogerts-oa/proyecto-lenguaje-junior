@@ -1,4 +1,4 @@
-haus #Hola, Junior# &
+haus #Temperatura# &
     wert pegel temperatura = 30;
 
     lage ~temperatura > 28~ &

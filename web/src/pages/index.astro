@@ -23,10 +23,10 @@ const pasos = [
 ];
 
 const simbolos = [
-  { simbolo: "&", nombre: "Bloques", texto: "Abre y cierra un bloque de instrucciones, como las llaves." },
-  { simbolo: "~", nombre: "Condiciones", texto: "Encierra una condición o agrupa una operación." },
-  { simbolo: "^", nombre: "Colecciones", texto: "Reúne varios dispositivos en una sola instrucción." },
-  { simbolo: "#", nombre: "Textos", texto: "Encierra un texto, como las comillas." },
+  { simbolo: "&", leido: "ampersand", nombre: "Bloques", texto: "Abre y cierra un bloque de instrucciones, como las llaves." },
+  { simbolo: "~", leido: "virgulilla", nombre: "Condiciones", texto: "Encierra una condición o agrupa una operación." },
+  { simbolo: "^", leido: "acento circunflejo", nombre: "Colecciones", texto: "Reúne varios dispositivos en una sola instrucción." },
+  { simbolo: "#", leido: "almohadilla", nombre: "Textos", texto: "Encierra un texto, como las comillas." },
 ];
 
 const vocabulario: Array<[string, string]> = [
@@ -141,7 +141,7 @@ const preguntas = [
                 {s.simbolo}
               </span>
               <h3 class="mt-3 font-bold">
-                <span class="sr-only">{s.simbolo} · </span>
+                <span class="sr-only">{s.leido} ({s.simbolo}): </span>
                 {s.nombre}
               </h3>
               <p class="mt-1 text-[0.9375rem] leading-relaxed text-secundario">{s.texto}</p>
@@ -213,7 +213,7 @@ const preguntas = [
           La respuesta no está escrita de antemano: viene del intérprete de Junior, hecho en Java con ANTLR4.
         </p>
       </div>
-      <EjemploInteractivo codigo={ejemploTemperatura} etiqueta="Ejemplo de Junior en la página de inicio" />
+      <EjemploInteractivo codigo={ejemploTemperatura} etiqueta="Ejemplo de Junior en la página de inicio" nivelTitulo={3} />
     </div>
   </section>
 

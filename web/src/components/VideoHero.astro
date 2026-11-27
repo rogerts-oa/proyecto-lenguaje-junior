@@ -165,37 +165,52 @@
       botonPausa.querySelector(".icono-reproducir")?.classList.toggle("hidden", !pausado);
     };
 
+    // play() se rechaza si el navegador lo bloquea o si una pausa lo interrumpe: no es un error.
+    const reproducir = () => {
+      video.play().catch(mostrarPausa);
+    };
+    // Distingue la pausa que hace la página al salir de pantalla de la que pide la persona
+    // (botón, teclas multimedia o controles del sistema).
+    let pausaAutomatica = false;
+
     botonSonido.addEventListener("click", () => {
       video.muted = !video.muted;
       // Al activar el sonido, la narración empieza desde el principio.
       if (!video.muted) {
         video.currentTime = 0;
-        pausadoPorUsuario = false;
-        void video.play();
+        reproducir();
       }
       mostrarSonido();
     });
     botonPausa.addEventListener("click", () => {
       if (video.paused) {
-        pausadoPorUsuario = false;
-        void video.play();
+        reproducir();
       } else {
-        pausadoPorUsuario = true;
         video.pause();
       }
     });
-    video.addEventListener("play", mostrarPausa);
-    video.addEventListener("pause", mostrarPausa);
+    video.addEventListener("play", () => {
+      pausadoPorUsuario = false;
+      mostrarPausa();
+    });
+    video.addEventListener("pause", () => {
+      if (!pausaAutomatica) pausadoPorUsuario = true;
+      pausaAutomatica = false;
+      mostrarPausa();
+    });
     video.addEventListener("volumechange", mostrarSonido);
 
     const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!sinMovimiento) {
-      // Se reproduce solo mientras está en pantalla, y respeta una pausa del usuario.
+      // Se reproduce solo mientras está en pantalla, y respeta una pausa de la persona.
       new IntersectionObserver(
-        ([entrada]) => {
-          if (entrada.isIntersecting && !pausadoPorUsuario) {
-            video.play().catch(() => mostrarPausa());
-          } else if (!entrada.isIntersecting) {
+        (entradas) => {
+          // Si un desplazamiento rápido junta varias entradas, la última es el estado actual.
+          const entrada = entradas[entradas.length - 1];
+          if (entrada.isIntersecting) {
+            if (!pausadoPorUsuario) reproducir();
+          } else if (!video.paused) {
+            pausaAutomatica = true;
             video.pause();
           }
         },
