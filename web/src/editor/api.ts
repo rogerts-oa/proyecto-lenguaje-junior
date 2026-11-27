@@ -31,6 +31,25 @@ export interface OpcionesEjecucion {
   fetch?: typeof fetch;
 }
 
+const MENSAJE_SIN_API_LOCAL =
+  "No hay conexión con el intérprete. Inicia la API con mvn -f api/pom.xml spring-boot:run y vuelve a intentar.";
+const MENSAJE_SIN_API_EN_LINEA =
+  "No hay conexión con el intérprete en línea. Puede estar despertando: espera unos segundos y vuelve a intentar.";
+
+/** true cuando la API configurada no es local (por ejemplo, el intérprete desplegado en Render). */
+export function apiEnLinea(): boolean {
+  return !esLocal(import.meta.env.PUBLIC_API_URL ?? URL_API_POR_DEFECTO);
+}
+
+function esLocal(base: string): boolean {
+  try {
+    const { hostname } = new URL(base);
+    return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+  } catch {
+    return true;
+  }
+}
+
 function fallo(tipo: TipoError, mensaje: string): ResultadoEjecucion {
   return {
     exito: false,
@@ -57,10 +76,7 @@ export async function ejecutarCodigo(codigo: string, opciones: OpcionesEjecucion
       body: JSON.stringify({ codigo }),
     });
   } catch {
-    return fallo(
-      "SIN_CONEXION",
-      "No hay conexión con el intérprete. Inicia la API con mvn -f api/pom.xml spring-boot:run y vuelve a intentar.",
-    );
+    return fallo("SIN_CONEXION", esLocal(base) ? MENSAJE_SIN_API_LOCAL : MENSAJE_SIN_API_EN_LINEA);
   }
 
   let cuerpo: unknown;
