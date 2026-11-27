@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.040 --> 00:00:01.460
+Junior es una propuesta para
+
+2
+00:00:01.460 --> 00:00:03.500
+describir el hogar mediante código,
+
+3
+00:00:03.500 --> 00:00:05.520
+convirtiendo señales en acciones.
+
+4
+00:00:05.520 --> 00:00:06.490
+Una señal.
+
+5
+00:00:06.570 --> 00:00:07.640
+Una condición.
+
+6
+00:00:07.720 --> 00:00:08.700
+Una acción.
+
+7
+00:00:08.800 --> 00:00:10.750
+Así comienza una automatización.
+
+8
+00:00:10.780 --> 00:00:12.280
+Junior convierte situaciones del
+
+9
+00:00:12.280 --> 00:00:14.260
+hogar en código: habitaciones,
+
+10
+00:00:14.260 --> 00:00:16.380
+dispositivos y eventos, con una
+
+11
+00:00:16.380 --> 00:00:18.570
+sintaxis que tiene identidad propia.
+
+12
+00:00:18.630 --> 00:00:20.680
+Usamos palabras alemanas y archivos
+
+13
+00:00:20.680 --> 00:00:22.620
+punto jota erre para describir qué
+
+14
+00:00:22.620 --> 00:00:24.170
+debería ocurrir cuando un sensor
+
+15
+00:00:24.170 --> 00:00:25.530
+detecta movimiento.
+
+16
+00:00:25.530 --> 00:00:27.370
+Cada símbolo tiene una función.
+
+17
+00:00:27.460 --> 00:00:29.600
+Un ampersand delimita bloques; dos
+
+18
+00:00:29.600 --> 00:00:30.980
+forman una conjunción.
+
+19
+00:00:30.980 --> 00:00:33.030
+ANTLR reconoce la coincidencia más
+
+20
+00:00:33.030 --> 00:00:35.120
+larga: por eso, si tienes dos
+
+21
+00:00:35.120 --> 00:00:37.040
+fronteras de bloque consecutivas,
+
+22
+00:00:37.040 --> 00:00:38.980
+debes separarlas con un espacio para
+
+23
+00:00:38.980 --> 00:00:40.220
+que no se confundan con una
+
+24
+00:00:40.220 --> 00:00:41.120
+condición.
+
+25
+00:00:41.150 --> 00:00:43.210
+Desarrollado con Java, Maven y
+
+26
+00:00:43.210 --> 00:00:46.140
+ANTLR4, Junior analiza programas y
+
+27
+00:00:46.140 --> 00:00:48.020
+construye su árbol sintáctico.
+
+28
+00:00:48.070 --> 00:00:50.070
+Por ahora, no controla dispositivos
+
+29
+00:00:50.070 --> 00:00:50.890
+reales.
+
+30
+00:00:50.920 --> 00:00:51.760
+Junior.
+
+31
+00:00:51.810 --> 00:00:53.150
+Dale estructura a tus ideas de
+
+32
+00:00:53.150 --> 00:00:54.360
+automatización.
+
