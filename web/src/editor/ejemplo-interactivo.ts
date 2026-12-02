@@ -1,4 +1,5 @@
 import { crearEditorJunior } from "./crear-editor";
+import { CLAVE_EJEMPLO } from "./archivos-junior";
 import { controlesDeEjecucion } from "./ejecucion";
 import { crearSesionDeEjecucion } from "./sesion-de-ejecucion";
 import { teclaModificadora } from "./teclado";
@@ -51,6 +52,14 @@ function iniciar(raiz: HTMLElement): void {
 
   const ejecutar = crearSesionDeEjecucion({ editor, consola });
 
+  parte<HTMLButtonElement>(raiz, "[data-abrir-editor]").addEventListener("click", () => {
+    try {
+      sessionStorage.setItem(CLAVE_EJEMPLO, editor.codigo());
+      window.location.assign("/editor");
+    } catch {
+      window.alert("No se pudo abrir el ejemplo. Comprueba que el almacenamiento del navegador esté habilitado.");
+    }
+  });
   botonEjecutar.addEventListener("click", () => ejecutar());
   botonRestaurar.addEventListener("click", () => {
     editor.reemplazar(original);
