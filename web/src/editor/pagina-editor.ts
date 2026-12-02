@@ -1,4 +1,5 @@
 import ejemploFibonacci from "../ejemplos/fibonacci.jr?raw";
+import { leerArchivoJunior, descargarArchivoJunior, CLAVE_EJEMPLO } from "./archivos-junior";
 import { crearEditorJunior } from "./crear-editor";
 import { controlesDeEjecucion } from "./ejecucion";
 import { crearSesionDeEjecucion } from "./sesion-de-ejecucion";
@@ -14,6 +15,9 @@ function elemento<T extends HTMLElement>(id: string): T {
 const botonEjecutar = elemento<HTMLButtonElement>("boton-ejecutar");
 const etiquetaEjecutar = elemento<HTMLSpanElement>("etiqueta-ejecutar");
 const botonEjemplo = elemento<HTMLButtonElement>("boton-ejemplo");
+const botonImportar = elemento<HTMLButtonElement>("boton-importar");
+const botonExportar = elemento<HTMLButtonElement>("boton-exportar");
+const archivoJunior = elemento<HTMLInputElement>("archivo-jr");
 const botonLimpiarCodigo = elemento<HTMLButtonElement>("boton-limpiar-codigo");
 const botonLimpiarConsola = elemento<HTMLButtonElement>("boton-limpiar-consola");
 const aviso = elemento<HTMLParagraphElement>("aviso");
@@ -28,6 +32,16 @@ const editor = crearEditorJunior({
   descritoPor: "ayuda-teclado-editor",
   alEjecutar: () => ejecutarPrograma(),
 });
+
+try {
+  const codigoTutorial = sessionStorage.getItem(CLAVE_EJEMPLO);
+  if (codigoTutorial !== null) {
+    editor.reemplazar(codigoTutorial);
+    sessionStorage.removeItem(CLAVE_EJEMPLO);
+  }
+} catch {
+  // El almacenamiento puede estar deshabilitado en el navegador.
+}
 
 const consola = crearVistaConsola(
   {
@@ -76,6 +90,26 @@ function avisar(mensaje: string): void {
 /* ---------- Controles ---------- */
 
 botonEjecutar.addEventListener("click", ejecutarPrograma);
+
+botonImportar.addEventListener("click", () => archivoJunior.click());
+archivoJunior.addEventListener("change", async () => {
+  const archivo = archivoJunior.files?.[0];
+  archivoJunior.value = "";
+  if (!archivo) return;
+  try {
+    const codigo = await leerArchivoJunior(archivo);
+    editor.reemplazar(codigo);
+    avisar(`Cargaste ${archivo.name}. Puedes deshacerlo con ${teclaModificadora()}+Z.`);
+    editor.vista.focus();
+  } catch (error) {
+    avisar(error instanceof Error ? error.message : "No se pudo leer el archivo.");
+  }
+});
+
+botonExportar.addEventListener("click", () => {
+  descargarArchivoJunior(editor.codigo());
+  avisar("Descarga iniciada: programa.jr");
+});
 
 botonEjemplo.addEventListener("click", () => {
   editor.reemplazar(ejemploFibonacci);

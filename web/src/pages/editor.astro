@@ -21,6 +21,9 @@ import Base from "../layouts/Base.astro";
           <span id="etiqueta-ejecutar">Ejecutar</span>
           <kbd id="atajo" class="atajo">Ctrl Enter</kbd>
         </button>
+        <input id="archivo-jr" type="file" accept=".jr" class="sr-only" tabindex="-1" aria-label="Seleccionar archivo Junior" />
+        <button id="boton-importar" type="button" class="boton boton-secundario">Importar .jr</button>
+        <button id="boton-exportar" type="button" class="boton boton-secundario">Exportar .jr</button>
         <button id="boton-ejemplo" type="button" class="boton boton-secundario">Cargar ejemplo</button>
         <span class="mx-1 hidden h-6 w-px bg-borde sm:block" aria-hidden="true"></span>
         <button id="boton-limpiar-codigo" type="button" class="boton boton-secundario">Limpiar código</button>

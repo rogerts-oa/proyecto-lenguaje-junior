@@ -85,7 +85,10 @@ Sitio web  ←  {"exito": ..., "salida": [...], "error": {...}}
    La landing está en `http://localhost:4321` (usa `localhost`, no `127.0.0.1`: el servidor de
    desarrollo de Astro escucha solo en `localhost`). El editor, en `/editor`, abre con el ejemplo
    Fibonacci; presiona **Ejecutar** o Cmd/Ctrl+Enter. El tutorial está en `/tutorial`: cada
-   lección ejecuta su ejemplo al abrirse y lo puedes editar y volver a ejecutar.
+   lección ejecuta su ejemplo al abrirse y lo puedes editar y volver a ejecutar. El botón
+   **Probar código en el editor** lleva el contenido actual del ejemplo al editor principal.
+   En el editor, **Importar .jr** abre un archivo de texto UTF-8 de hasta 100 KB y
+   **Exportar .jr** descarga el contenido actual como `programa.jr`. La importación se puede deshacer.
    Si la API está en otra dirección, copia `web/.env.example` a `web/.env` y ajusta
    `PUBLIC_API_URL`.
 
@@ -216,6 +219,13 @@ son archivos generados al compilar (clases y código de ANTLR), no código fuent
 se copiaron; Maven los vuelve a generar a partir de `Junior.g4`.
 
 ## Pruebas
+
+Para reunir las evidencias de entrega, ejecuta la aplicación local y registra capturas o resultados
+de al menos estos casos: (1) ejecutar Fibonacci y comprobar su salida, (2) introducir una instrucción
+inválida y verificar el error, (3) importar un `.jr` y comprobar su contenido, (4) exportar y volver
+a importar el archivo para comparar el código, (5) verificar la comunicación HTTP con la API y
+(6) enviar un ejemplo editado del tutorial al editor principal. Estas instrucciones no sustituyen
+las evidencias de una ejecución real.
 
 `mvn install` (o `mvn test`) ejecuta 37 pruebas de Java; las de ejecución lanzan el
 intérprete real, sin simulaciones:
